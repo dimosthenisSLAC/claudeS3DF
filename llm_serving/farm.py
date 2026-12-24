@@ -1,6 +1,7 @@
 """Several jobs share one file of requests. Folder runs/NAME__KEY/: JOB.jsonl (answers of one job), JOB.settings.json, claims/ID (the job that asks it).
     python farm.py left <NAME> <KEY>              how many requests nobody has answered or claimed
     python farm.py release <NAME> <KEY>           frees the claims of jobs that are gone; run it only by hand
+    python farm.py skip <NAME> <KEY> <text>       no job asks the ids with this text any more; what is answered or being asked stays
     python farm.py merge <NAME> <KEY> [level]     checks and writes answers/NAME__KEY[__level].jsonl into the exchange repository"""
 import collections, glob, json, lzma, os, subprocess, sys, time
 
@@ -56,10 +57,14 @@ if __name__ == '__main__':
         alive = set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
         n = 0
         for i in claimed(d) - set(A):
-            if open(f'{d}/claims/{i}').read() not in alive:
+            if open(f'{d}/claims/{i}').read() not in alive | {'skip'}:
                 os.remove(f'{d}/claims/{i}')
                 n += 1
         print('released', n)
+    if what == 'skip':
+        os.makedirs(d + '/claims', exist_ok=True)
+        I = [r['id'] for r in R if sys.argv[4] in r['id']]
+        print('ids', len(I), 'blocked', sum(claim(d, i, 'skip') for i in I if i not in A), 'answered or being asked', sum(i in A or open(f'{d}/claims/{i}').read() != 'skip' for i in I))
     if what == 'merge':
         level = sys.argv[4] if len(sys.argv) > 4 else None
         ids = [r['id'] for r in R if level in (None, r['id'].split('__')[1])]
@@ -76,4 +81,5 @@ if __name__ == '__main__':
         assert all(s == same[0] for s in same), 'the jobs did not all use the same settings'
         out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part')
         json.dump(out, open(base + '.settings.json', 'w'), indent=1, ensure_ascii=False)
-        print(json.dumps(dict(asked=len(ids), answered=len(have), missing=len(ids) - len(have), finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))
+        skipped = sum(i not in A and open(f'{d}/claims/{i}').read() == 'skip' for i in ids if os.path.exists(f'{d}/claims/{i}'))
+        print(json.dumps(dict(asked=len(ids), answered=len(have), skipped=skipped, missing=len(ids) - len(have) - skipped, finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))

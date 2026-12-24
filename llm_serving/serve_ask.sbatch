@@ -7,7 +7,7 @@
 #SBATCH --time=02:30:00
 #SBATCH --job-name=llm-ask
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
-# CTX=40960 sbatch ... for prompts of up to 24,000 tokens (answer 16,000)
+# CTX=<prompt + 16000 tokens, and some room> sbatch ... for prompts of more than 8,000 tokens; the third argument (parallel) then 40
 # sbatch serve_ask.sbatch <request name> <muse|nemotron> [parallel]
 # One card, one server; several jobs may share one file (farm.py). 2 CPUs and 24 GB fit beside other jobs on the ada nodes.
 set -u; SRV=
