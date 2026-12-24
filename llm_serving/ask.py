@@ -2,7 +2,7 @@
     python ask.py <request name> <model key> <parallel>      URL, VLLM_API_KEY and SLURM_JOB_ID come from the environment
 Several jobs can work on the same file, see farm.py.
 Prompts go out unchanged. Only technical failures are sent again; cut answers are kept."""
-import asyncio, json, os, sys, time
+import asyncio, hashlib, json, os, sys, time
 import aiohttp
 import farm
 
@@ -52,7 +52,8 @@ async def main(name, key, n):
                             raise RuntimeError(f'{h.status} {(await h.text())[:300]}')
                         d = await h.json()
                     c, u = d['choices'][0], d['usage']
-                    out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', reasoning=c['message'].get('reasoning') or '', finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
+                    out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', reasoning=c['message'].get('reasoning') or '', prompt_sha256=hashlib.sha256(b['messages'][0]['content'].encode()).hexdigest(),
+                                                  finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
                                               tokens_out=u['completion_tokens'], seconds=round(time.time() - t, 1)), ensure_ascii=False) + '\n')
                     out.flush()
                     times.append((time.time() - start, u['completion_tokens']))
