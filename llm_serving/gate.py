@@ -1,0 +1,38 @@
+"""A file with a trial in front: the first N requests with run 0 are asked, the rest is on hold until enough trial answers have the form asked for.
+    python gate.py prepare <NAME> <KEY> <N>                      puts everything but the trial on hold
+    python gate.py check <NAME> <KEY> <N> <at least> <regex>     exactly one non-empty line that matches; frees the rest only if enough do. Looks at the form only."""
+import os, re, sys
+import farm
+
+
+def trial(name, n):
+    return [r['id'] for r in farm.requests(name) if r['id'].split('__')[2] == '0'][:n]
+
+
+def good(answer, rx):
+    L = [l for l in answer.split('\n') if l.strip()]
+    return len(L) == 1 and re.search(rx, L[0]) is not None
+
+
+if __name__ == '__main__':
+    what, name, key, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+    d, T = f'{farm.RUNS}/{name}__{key}', trial(name, n)
+    if what == 'prepare':
+        os.makedirs(d + '/claims', exist_ok=True)
+        print('trial', len(T), 'on hold', sum(farm.claim(d, r['id'], 'hold') for r in farm.requests(name) if r['id'] not in set(T)))
+    if what == 'check':
+        A = farm.answers(d)
+        have = [A[i] for i in T if i in A]
+        ok = sum(good(a['answer'], sys.argv[6]) for a in have)
+        passed = len(have) == n and ok >= int(sys.argv[5])
+        print(f'GATE {name}: {ok} of {len(have)} trial answers have the form, {n} asked, {sys.argv[5]} needed:', 'PASSED' if passed else 'FAILED, the rest stays on hold')
+        if passed:
+            freed = 0
+            for i in farm.claimed(d) - set(A):
+                try:
+                    if open(f'{d}/claims/{i}').read() == 'hold':
+                        os.remove(f'{d}/claims/{i}')
+                        freed += 1
+                except FileNotFoundError:
+                    pass
+            print('freed', freed)
