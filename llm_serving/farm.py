@@ -4,7 +4,7 @@
     python farm.py skip <NAME> <KEY> <text>       no job asks the ids with this text any more; what is answered or being asked stays
     python farm.py hold <NAME> <KEY> <run>        ids of this run (third field) and later wait, running jobs go around them; unhold frees them (UNHOLD=1 sbatch ...)
     python farm.py merge <NAME> <KEY> [level]     checks and writes answers/NAME__KEY[__level].jsonl into the exchange repository"""
-import collections, glob, json, lzma, os, subprocess, sys, time
+import collections, datetime, glob, json, lzma, os, subprocess, sys, time
 
 RUNS = '/sdf/group/ssrl/dsokaras/llm/runs'
 X = os.path.expanduser('~/workstation_exchange/s3df')
@@ -90,12 +90,19 @@ if __name__ == '__main__':
             f.writelines(json.dumps(a, ensure_ascii=False) + '\n' for a in have)
         F = [f for f in sorted(glob.glob(d + '/*.jsonl')) if any(json.loads(l)['id'] in want for l in open(f) if l.endswith('\n'))]     # only jobs that gave answers here
         S = [json.load(open(f.replace('.jsonl', '.settings.json'))) for f in F]
+        cards = []
+        for s, f in zip(S, F):                                   # from the first question to the last answer of each card; starting the server (about 2 minutes) not counted
+            a = [json.loads(l)['id'] for l in open(f) if l.endswith('\n')]
+            t0 = datetime.datetime.strptime(s['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp()
+            cards.append(dict(start=s['start'], minutes=round((os.path.getmtime(f) - t0) / 60, 1), answers=len(a)))
+        t0 = min(datetime.datetime.strptime(c['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp() for c in cards)
         for s, f in zip(S, F):                                   # a job that still runs has not written its end yet
             s['end'] = max(s['end'], time.strftime('%Y-%m-%dT%H:%M:%S%z', time.localtime(os.path.getmtime(f))))
         vary = ('start', 'end', 'asked_in_this_run', 'seconds_of_this_run', 'gpu')
         same = [{k: v for k, v in s.items() if k not in vary} for s in S]
         assert all(s == same[0] for s in same), 'the jobs did not all use the same settings'
-        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part')
+        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part',
+                   cards=cards, card_minutes=round(sum(c['minutes'] for c in cards), 1), first_question_to_last_answer_minutes=round((max(os.path.getmtime(f) for f in F) - t0) / 60, 1))
         json.dump(out, open(base + '.settings.json', 'w'), indent=1, ensure_ascii=False)
         skipped = sum(i not in A and open(f'{d}/claims/{i}').read() == 'skip' for i in ids if os.path.exists(f'{d}/claims/{i}'))
         print(json.dumps(dict(asked=len(ids), answered=len(have), skipped=skipped, missing=len(ids) - len(have) - skipped, finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))
