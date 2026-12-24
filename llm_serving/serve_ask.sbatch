@@ -8,7 +8,7 @@
 #SBATCH --job-name=llm-ask
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
 # CTX=<prompt + 16000 tokens, and some room> sbatch ... for prompts of more than 8,000 tokens; the third argument (parallel) then 40
-# sbatch serve_ask.sbatch <request name> <muse|nemotron> [parallel]
+# sbatch serve_ask.sbatch <request name> <muse|nemotron|nemotron-8k|nemotron-16k|nemotron-nobudget> [parallel]
 # One card, one server; several jobs may share one file (farm.py). 2 CPUs and 24 GB fit beside other jobs on the ada nodes.
 set -u; SRV=
 NAME=$1; WHICH=$2; PAR=${3:-96}
@@ -25,7 +25,7 @@ if [ "$WHICH" = muse ]; then
   KEY=muse-glimmer-1.5-medium; M=$B/models/Muse-Glimmer-1.5-30B-NVFP4
   F=(--reasoning-parser muse_glimmer --limit-mm-per-prompt '{"image":0,"video":0}')
 else
-  KEY=nemotron-3.5-lightning-30b-2k; M=$B/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+  V=${WHICH#nemotron}; KEY=nemotron-3.5-lightning-30b${V:--2k}; M=$B/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
   export CUDA_HOME=/sdf/group/ssrl/dsokaras/sw/nvhpc/Linux_x86_64/26.1/cuda/13.1      # compiles what is not precompiled
   export VLLM_HUMMING_MOE_GEMM_TYPE=indexed PYTHONPATH=$B/fi_kernels FLASHINFER_WORKSPACE_BASE=$T   # precompiled kernels; home is full
   RC=$(python -c "import json,sys; sys.path.insert(0,'$HERE'); from ask import END; print(json.dumps(dict(reasoning_start_str='<think>',reasoning_end_str=END+'</think>')))")

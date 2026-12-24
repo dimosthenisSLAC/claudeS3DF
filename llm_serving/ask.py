@@ -11,9 +11,16 @@ END = '\n\nThe thinking budget is used up. I stop thinking now and give the fina
 MODELS = {
     'muse-glimmer-1.5-medium': dict(repo='meta-models/Muse-Glimmer-1.5-30B-NVFP4', revision='10be8b0abc62ea899ac715f7d9ad29517b203604',
                                     think=dict(reasoning_effort='medium')),
-    'nemotron-3.5-lightning-30b-2k': dict(repo='nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4', revision='bee7596271d1495f6992ae224aefde4410e816b8',
-                                          think=dict(thinking_token_budget=2000), budget_message=END),
 }
+NEMOTRON = dict(repo='nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4', revision='bee7596271d1495f6992ae224aefde4410e816b8')
+for name, budget in (('2k', 2000), ('8k', 8000), ('16k', 16000)):      # after the thinking there are always 14,000 tokens left for the answer, as with 2k
+    MODELS['nemotron-3.5-lightning-30b-' + name] = dict(NEMOTRON, think=dict(thinking_token_budget=budget), budget_message=END, max_tokens=budget + 14000)
+MODELS['nemotron-3.5-lightning-30b-nobudget'] = dict(NEMOTRON, think={}, max_tokens=None)      # None: up to the end of the context window
+
+
+def sampling(M):
+    S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens']))
+    return {k: v for k, v in S.items() if v is not None}
 
 
 def seed(i):                       # case__level__seed__test, the workstation used 1000 + seed
@@ -33,10 +40,10 @@ async def main(name, key, n):
     out = open(dst, 'a')
     rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id'
     settings(M, dst, stamp, n, 0, 0, rule)
-    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3600), connector=aiohttp.TCPConnector(limit=0),
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6 * 3600), connector=aiohttp.TCPConnector(limit=0),
                                      headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
         async def one(r):
-            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **SAMPLING, **M['think'])
+            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **sampling(M), **M['think'])
             for k in range(3):
                 t = time.time()
                 try:
@@ -73,7 +80,7 @@ async def main(name, key, n):
 
 def settings(M, dst, stamp, n, asked, wall, rule):
     json.dump(dict(model=M['repo'], revision=M['revision'], weights=os.environ.get('WEIGHTS', ''), server=os.environ.get('SERVER', ''), server_flags=os.environ.get('FLAGS', ''),
-                   sampling=dict(SAMPLING, seed=rule), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
+                   sampling=dict(sampling(M), seed=rule), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
                    gpu=os.environ.get('GPU', ''), gpus=1, parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
                    asked_in_this_run=asked, seconds_of_this_run=round(wall, 1)), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
 
