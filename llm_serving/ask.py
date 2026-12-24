@@ -52,6 +52,8 @@ async def main(name, key, n):
                             raise RuntimeError(f'{h.status} {(await h.text())[:300]}')
                         d = await h.json()
                     c, u = d['choices'][0], d['usage']
+                    if c['finish_reason'] not in farm.FINISHED:      # 'abort': the server is being stopped
+                        raise RuntimeError('finish ' + str(c['finish_reason']))
                     out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', reasoning=c['message'].get('reasoning') or '', prompt_sha256=hashlib.sha256(b['messages'][0]['content'].encode()).hexdigest(),
                                                   finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
                                               tokens_out=u['completion_tokens'], seconds=round(time.time() - t, 1)), ensure_ascii=False) + '\n')

@@ -8,6 +8,7 @@ import collections, datetime, glob, json, lzma, os, subprocess, sys, time
 
 RUNS = '/sdf/group/ssrl/dsokaras/llm/runs'
 X = os.path.expanduser('~/workstation_exchange/s3df')
+FINISHED = ('stop', 'length')
 LEVELS = ('outcome', 'free', 'verdict')                          # the order in which they are needed
 
 
@@ -31,7 +32,8 @@ def answers(d):
                     raise
                 time.sleep(3)
         for a in L:
-            A.setdefault(a['id'], a)
+            if a.get('finish') in FINISHED:                      # 'abort': the server was stopped in the middle, a technical failure and not an answer
+                A.setdefault(a['id'], a)
     return A
 
 
@@ -92,7 +94,7 @@ if __name__ == '__main__':
         S = [json.load(open(f.replace('.jsonl', '.settings.json'))) for f in F]
         cards = []
         for s, f in zip(S, F):                                   # from the first question to the last answer of each card; starting the server (about 2 minutes) not counted
-            a = [json.loads(l)['id'] for l in open(f) if l.endswith('\n')]
+            a = [l for l in open(f) if l.endswith('\n') and json.loads(l).get('finish') in FINISHED]
             t0 = datetime.datetime.strptime(s['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp()
             cards.append(dict(start=s['start'], minutes=round((os.path.getmtime(f) - t0) / 60, 1), answers=len(a)))
         t0 = min(datetime.datetime.strptime(c['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp() for c in cards)
