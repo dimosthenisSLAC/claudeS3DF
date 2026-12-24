@@ -15,7 +15,7 @@ def requests(name):
     f = open(p) if os.path.exists(p) else lzma.open(p + '.xz', 'rt')
     R = [json.loads(l) for l in f]
     rank = {l: i for i, l in enumerate(LEVELS)}
-    return sorted(R, key=lambda r: rank.get(r['id'].split('__')[1], 9))      # stable: the order of the file inside a level
+    return sorted(R, key=lambda r: rank.get(r['id'].split('__')[1], 9)) if name == 'repeats_30' else R      # every other file runs in its own order
 
 
 def answers(d):
