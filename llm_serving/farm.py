@@ -21,14 +21,14 @@ def requests(name):
 def answers(d):
     A = {}
     for f in sorted(glob.glob(d + '/*.jsonl')):
-        for k in range(6):                                       # a file that another node is writing can show unfinished blocks for a moment
+        for k in range(20):                                      # a file that another node is writing can show unfinished blocks for a moment
             try:
                 L = [json.loads(l) for l in open(f) if l.endswith('\n')]
                 break
             except ValueError:
-                if k == 5:
+                if k == 19:
                     raise
-                time.sleep(2)
+                time.sleep(3)
         for a in L:
             A.setdefault(a['id'], a)
     return A
