@@ -6,7 +6,8 @@ import farm
 
 
 def trial(name, n):
-    return [r['id'] for r in farm.requests(name) if r['id'].split('__')[2] == '0'][:n]
+    any_run = os.environ.get('GATE_ORDER') == 'file'             # GATE_ORDER=file: simply the first N lines, whatever the run
+    return [r['id'] for r in farm.requests(name) if any_run or r['id'].split('__')[2] == '0'][:n]
 
 
 def good(answer, rx):
