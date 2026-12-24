@@ -1,11 +1,21 @@
 """A file with a trial in front: the first N requests with run 0 are asked, the rest is on hold until enough trial answers have the form asked for.
     python gate.py prepare <NAME> <KEY> <N>                      puts everything but the trial on hold
     python gate.py check <NAME> <KEY> <N> <at least> <regex>     exactly one non-empty line that matches; frees the rest only if enough do. Looks at the form only."""
-import os, re, sys
+import json, os, re, sys
 import farm
 
 
+ARMS = json.loads(os.environ.get('GATE_ARMS') or '{}')            # GATE_ARMS='{"arm": "regex", ...}': N requests and <at least> count for each arm, each with its own form
+
+
+def arm(i):
+    return i.split('__')[1]
+
+
 def trial(name, n):
+    if ARMS:
+        R = [r['id'] for r in farm.requests(name)]
+        return [i for a in ARMS for i in [i for i in R if arm(i) == a][:n]]
     any_run = os.environ.get('GATE_ORDER') == 'file'             # GATE_ORDER=file: simply the first N lines, whatever the run
     return [r['id'] for r in farm.requests(name) if any_run or r['id'].split('__')[2] == '0'][:n]
 
@@ -26,9 +36,13 @@ if __name__ == '__main__':
     if what == 'check':
         A = farm.answers(d)
         have = [A[i] for i in T if i in A]
-        ok = sum(good(a['answer'], sys.argv[6]) for a in have)
-        passed = len(have) == n and ok >= int(sys.argv[5])
-        print(f'GATE {name}: {ok} of {len(have)} trial answers have the form, {n} asked, {sys.argv[5]} needed:', 'PASSED' if passed else 'FAILED, the rest stays on hold')
+        passed = True
+        for g, rx in (ARMS or {'': sys.argv[6]}).items():
+            H = [a for a in have if not g or arm(a['id']) == g]
+            ok = sum(good(a['answer'], rx) for a in H)
+            passed = passed and len(H) == n and ok >= int(sys.argv[5])
+            print(f'GATE {name} {g}: {ok} of {len(H)} trial answers have the form, {n} asked, {sys.argv[5]} needed')
+        print(f'GATE {name}:', 'PASSED' if passed else 'FAILED, the rest stays on hold')
         if passed:
             freed = 0
             for i in farm.claimed(d) - set(A):
