@@ -85,7 +85,7 @@ if __name__ == '__main__':
         print('freed', n)
     if what == 'merge':
         level = sys.argv[4] if len(sys.argv) > 4 else None
-        ids = [r['id'] for r in R if level in (None, r['id'].split('__')[1])]
+        ids = [r['id'] for r in R if level is None or r['id'].split('__')[1] == level]
         have, want = [A[i] for i in ids if i in A], set(ids)
         base = f'{X}/answers/{name}__{key}' + (f'__{level}' if level else '')
         with open(base + '.jsonl', 'w') as f:

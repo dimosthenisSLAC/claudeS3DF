@@ -50,3 +50,7 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 - Still to do before a real run: an entry in ask.py and serve_ask.sbatch (two cards), the settings (Llama has no thinking mode), a trial of the answer form.
 
 **Done on 24 December 2026, daytime, Muse:** held_levels, pool_clear, without_hard, without_levels, reuse, quote_dev: complete. quote_dev has long answers (median 2,954 tokens), 4.4 s per request on one card.
+
+**strength (140), three_studies (256), 24 December 2026, Muse:** complete, about 7 minutes each on one card. Their ids have the form `a|b|c`, not `a__b__c`; `merge` takes both, `hold` and `gate.py` still need `__`.
+
+**Free capacity only:** the normal QoS of ssrl:isaac displaces running preemptable jobs of others when no card is free. This happened at 13:08 on 24 December 2026 (job 50915674, stopped after 3 hours) although the request ruled it out. For such a request use `--qos preemptable` from the start, in the sbatch line; the QoS cannot be changed later.
