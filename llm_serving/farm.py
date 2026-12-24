@@ -1,0 +1,79 @@
+"""Several jobs share one file of requests. Folder runs/NAME__KEY/: JOB.jsonl (answers of one job), JOB.settings.json, claims/ID (the job that asks it).
+    python farm.py left <NAME> <KEY>              how many requests nobody has answered or claimed
+    python farm.py release <NAME> <KEY>           frees the claims of jobs that are gone; run it only by hand
+    python farm.py merge <NAME> <KEY> [level]     checks and writes answers/NAME__KEY[__level].jsonl into the exchange repository"""
+import collections, glob, json, lzma, os, subprocess, sys, time
+
+RUNS = '/sdf/group/ssrl/dsokaras/llm/runs'
+X = os.path.expanduser('~/workstation_exchange/s3df')
+LEVELS = ('outcome', 'free', 'verdict')                          # the order in which they are needed
+
+
+def requests(name):
+    p = f'{X}/requests/{name}.jsonl'
+    f = open(p) if os.path.exists(p) else lzma.open(p + '.xz', 'rt')
+    R = [json.loads(l) for l in f]
+    rank = {l: i for i, l in enumerate(LEVELS)}
+    return sorted(R, key=lambda r: rank.get(r['id'].split('__')[1], 9))      # stable: the order of the file inside a level
+
+
+def answers(d):
+    A = {}
+    for f in sorted(glob.glob(d + '/*.jsonl')):
+        for k in range(6):                                       # a file that another node is writing can show unfinished blocks for a moment
+            try:
+                L = [json.loads(l) for l in open(f) if l.endswith('\n')]
+                break
+            except ValueError:
+                if k == 5:
+                    raise
+                time.sleep(2)
+        for a in L:
+            A.setdefault(a['id'], a)
+    return A
+
+
+def claimed(d):
+    return set(os.listdir(d + '/claims')) if os.path.isdir(d + '/claims') else set()
+
+
+def claim(d, i, job):
+    try:
+        with open(os.open(f'{d}/claims/{i}', os.O_CREAT | os.O_EXCL | os.O_WRONLY), 'w') as f:
+            f.write(job)
+        return True
+    except FileExistsError:
+        return False
+
+
+if __name__ == '__main__':
+    what, name, key = sys.argv[1:4]
+    d = f'{RUNS}/{name}__{key}'
+    R, A = requests(name), answers(d)
+    if what == 'left':
+        print(sum(r['id'] not in A and r['id'] not in claimed(d) for r in R))
+    if what == 'release':
+        alive = set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
+        n = 0
+        for i in claimed(d) - set(A):
+            if open(f'{d}/claims/{i}').read() not in alive:
+                os.remove(f'{d}/claims/{i}')
+                n += 1
+        print('released', n)
+    if what == 'merge':
+        level = sys.argv[4] if len(sys.argv) > 4 else None
+        ids = [r['id'] for r in R if level in (None, r['id'].split('__')[1])]
+        have, want = [A[i] for i in ids if i in A], set(ids)
+        base = f'{X}/answers/{name}__{key}' + (f'__{level}' if level else '')
+        with open(base + '.jsonl', 'w') as f:
+            f.writelines(json.dumps(a, ensure_ascii=False) + '\n' for a in have)
+        F = [f for f in sorted(glob.glob(d + '/*.jsonl')) if any(json.loads(l)['id'] in want for l in open(f) if l.endswith('\n'))]     # only jobs that gave answers here
+        S = [json.load(open(f.replace('.jsonl', '.settings.json'))) for f in F]
+        for s, f in zip(S, F):                                   # a job that still runs has not written its end yet
+            s['end'] = max(s['end'], time.strftime('%Y-%m-%dT%H:%M:%S%z', time.localtime(os.path.getmtime(f))))
+        vary = ('start', 'end', 'asked_in_this_run', 'seconds_of_this_run', 'gpu')
+        same = [{k: v for k, v in s.items() if k not in vary} for s in S]
+        assert all(s == same[0] for s in same), 'the jobs did not all use the same settings'
+        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part')
+        json.dump(out, open(base + '.settings.json', 'w'), indent=1, ensure_ascii=False)
+        print(json.dumps(dict(asked=len(ids), answered=len(have), missing=len(ids) - len(have), finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))

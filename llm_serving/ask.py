@@ -1,0 +1,81 @@
+"""Send every request of a file to a local vLLM server; one answer line per id, never asked twice.
+    python ask.py <request name> <model key> <parallel>      URL, VLLM_API_KEY and SLURM_JOB_ID come from the environment
+Several jobs can work on the same file, see farm.py.
+Prompts go out unchanged. Only technical failures are sent again; cut answers are kept."""
+import asyncio, json, os, sys, time
+import aiohttp
+import farm
+
+SAMPLING = dict(temperature=1.0, top_p=0.95, top_k=64, max_tokens=16000)      # as in benchmark_steps/run.py
+END = '\n\nThe thinking budget is used up. I stop thinking now and give the final answer in exactly the form asked for.\n'
+MODELS = {
+    'muse-glimmer-1.5-medium': dict(repo='meta-models/Muse-Glimmer-1.5-30B-NVFP4', revision='10be8b0abc62ea899ac715f7d9ad29517b203604',
+                                    think=dict(reasoning_effort='medium')),
+    'nemotron-3.5-lightning-30b-2k': dict(repo='nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4', revision='bee7596271d1495f6992ae224aefde4410e816b8',
+                                          think=dict(thinking_token_budget=2000), budget_message=END),
+}
+
+
+def seed(i):                       # case__level__seed__test, the workstation used 1000 + seed
+    return 1000 + int(i.split('__')[2])
+
+
+async def main(name, key, n):
+    M, url, job = MODELS[key], os.environ['URL'], os.environ['SLURM_JOB_ID']
+    d = f'{farm.RUNS}/{name}__{key}'
+    os.makedirs(d + '/claims', exist_ok=True)
+    dst, R = f'{d}/{job}.jsonl', farm.requests(name)
+    done = set(farm.answers(d))
+    todo = [r for r in R if r['id'] not in done]
+    print(f'{len(R)} requests, {len(done)} already answered, {len(todo)} open or with another job', flush=True)
+    queue, start, failed, times = iter(todo), time.time(), {}, []
+    stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    out = open(dst, 'a')
+    settings(M, dst, stamp, n, 0, 0)
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3600), connector=aiohttp.TCPConnector(limit=0),
+                                     headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
+        async def one(r):
+            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=seed(r['id']), **SAMPLING, **M['think'])
+            for k in range(3):
+                t = time.time()
+                try:
+                    async with s.post(url + '/v1/chat/completions', json=b) as h:
+                        if h.status != 200:
+                            raise RuntimeError(f'{h.status} {(await h.text())[:300]}')
+                        d = await h.json()
+                    c, u = d['choices'][0], d['usage']
+                    out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
+                                              tokens_out=u['completion_tokens'], seconds=round(time.time() - t, 1)), ensure_ascii=False) + '\n')
+                    out.flush()
+                    times.append((time.time() - start, u['completion_tokens']))
+                    if len(times) % 20 == 0:
+                        print(f'{len(times)} answers {times[-1][0]:.0f} s', flush=True)
+                    return
+                except Exception as e:
+                    failed[r['id']] = repr(e)[:300]
+                    await asyncio.sleep(5 * (k + 1))
+
+        async def worker():
+            for r in queue:                       # shared by all workers: the next request that no job has claimed
+                if farm.claim(d, r['id'], job):
+                    await one(r)
+        await asyncio.gather(*(worker() for _ in range(n)))
+    wall = time.time() - start
+    settings(M, dst, stamp, n, len(times), wall)
+    A = farm.answers(d)
+    mine = [json.loads(l) for l in open(dst)]
+    k = int(len(times) * 0.7)
+    print(json.dumps(dict(answered_here=len(mine), cut=sum(a['finish'] == 'length' for a in mine), empty=sum(not a['answer'].strip() for a in mine), wall_s=round(wall),
+                          per_min=round(60 * len(times) / max(wall, 1), 1), per_min_first_70pct=round(60 * k / times[k - 1][0], 1) if k else None, out_tok_s=round(sum(x[1] for x in times) / max(wall, 1)),
+                          mean_out=round(sum(a['tokens_out'] for a in mine) / max(1, len(mine))), answered_by_all=len(A), of=len(R), failed={i: e for i, e in failed.items() if i not in A})), flush=True)
+
+
+def settings(M, dst, stamp, n, asked, wall):
+    json.dump(dict(model=M['repo'], revision=M['revision'], weights=os.environ.get('WEIGHTS', ''), server=os.environ.get('SERVER', ''), server_flags=os.environ.get('FLAGS', ''),
+                   sampling=dict(SAMPLING, seed='1000 + the seed in the id'), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
+                   gpu=os.environ.get('GPU', ''), gpus=1, parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+                   asked_in_this_run=asked, seconds_of_this_run=round(wall, 1)), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    asyncio.run(main(sys.argv[1], sys.argv[2], int(sys.argv[3])))
