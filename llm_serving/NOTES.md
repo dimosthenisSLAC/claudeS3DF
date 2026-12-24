@@ -29,3 +29,17 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **Nemotron (stopped by Dimos, 23 December 2026):** works since 18:40. Needs in `fi_kernels` also `flashinfer-jit-cache-sm89` (the package without `sm89` is an empty shell) and `CUDA_HOME` with nvcc 13.1. 29 answers per minute per L40S at a budget of 2,000, but all 138 answers used the budget up, on the workstation too. Trials with 8k, 16k and no budget are prepared (`nemotron-8k`, ...), not run.
 
 **Done on 23 December 2026, Muse, one evening, 2 to 4 cards:** trial_steps, repeats_30, elements_main/goal/belief/twin2/repeats/manifest90, define_main/lean. No answer cut or empty.
+
+**Deliver:** `./push.sh <request name>` merges, checks and pushes. Each line has `prompt_sha256`, made from the text that was sent; compare it with the request file.
+
+**Later runs last:** `farm.py hold <name> <key> <run>`, then `UNHOLD=1 sbatch ...` for the job that may take them.
+
+**Trial in front of a file:** `gate.py prepare <name> <key> <N>`, one job for the trial, then the other jobs with `GATE="<N> <needed>" GATE_FORM='<regex>' sbatch -d afterany:<trial job> ...`; they free the rest only if the trial passes. Same options in the environment for all of these steps: `GATE_ORDER=file` (first N lines, not only run 0), `GATE_LINES=all` (answers of several lines), `GATE_ARMS='{"arm": "regex", ...}'` (N and needed count per arm).
+
+**Aborted requests (24 December 2026):** a server that is being stopped (preemption) returns its open requests as `finish: abort` with a partial or empty answer. 95 such lines of final_hard were pushed (b98bacda) and corrected 5 minutes later (d29c9d76). ask.py and farm.py now accept only `stop` and `length`; the raw lines stay in `runs/`.
+
+**Times:** `card_minutes` in settings.json is the figure to use; wall times include pauses. 1.1 to 5.3 s per request on one card with 96 in parallel, depending on the length.
+
+**Done in the night to 24 December 2026, Muse:** hard_dev, one_hard, one_levels, single_levels, each_levels, single_hard, def_hard, def_levels, plain_levels, infer_levels, clear_hard, clear_levels, final_plain, final_hard, need_hard, need_levels: complete. hard_dev2 (1,992 of 3,360) and levels_dev (384 of 1,536): runs 0 to 2 complete, the later runs dropped on request.
+
+**Llama 4 Scout:** gated by Meta (form and licence), about 55 to 60 GB in 4 bits by estimate, so two cards. Not downloaded; Dimos decides.
