@@ -42,4 +42,11 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 
 **Done in the night to 24 December 2026, Muse:** hard_dev, one_hard, one_levels, single_levels, each_levels, single_hard, def_hard, def_levels, plain_levels, infer_levels, clear_hard, clear_levels, final_plain, final_hard, need_hard, need_levels: complete. hard_dev2 (1,992 of 3,360) and levels_dev (384 of 1,536): runs 0 to 2 complete, the later runs dropped on request.
 
-**Llama 4 Scout:** gated by Meta (form and licence), about 55 to 60 GB in 4 bits by estimate, so two cards. Not downloaded; Dimos decides.
+**Llama 4 Scout (in reserve, 24 December 2026):** Dimos: not in the paper for now, but ready for later, when more models are added. Dimos accepted Meta's licence and Meta granted access to the account.
+- Weights: `models/Llama-4-Scout-17B-16E-Instruct-w4a16`, 65 GB, from RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16, revision a4280ff637441ac5cbb20ef2c5aa3d37591c00ed, checksums verified. Llama 4 licence, no form. Made by Red Hat, not by Meta: say so in the paper. Meta has only BF16 (217 GB, does not fit); NVIDIA's NVFP4 has a form and a licence of its own.
+- Start test (`llama_start_test.sbatch`, made-up questions): works on two L40S with the same vLLM, ready after 2.5 minutes, 32 GB of weights per card, 577 tokens/s with 32 at once.
+- Memory for running requests: 124,500 tokens in all, so about 20 to 25 of our usual requests at once, not 96.
+- It needs both cards of `ssrl:isaac`, so Muse pauses meanwhile.
+- Still to do before a real run: an entry in ask.py and serve_ask.sbatch (two cards), the settings (Llama has no thinking mode), a trial of the answer form.
+
+**Done on 24 December 2026, daytime, Muse:** held_levels, pool_clear, without_hard, without_levels, reuse, quote_dev: complete. quote_dev has long answers (median 2,954 tokens), 4.4 s per request on one card.
