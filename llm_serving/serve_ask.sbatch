@@ -31,6 +31,7 @@ else
   RC=$(python -c "import json,sys; sys.path.insert(0,'$HERE'); from ask import END; print(json.dumps(dict(reasoning_start_str='<think>',reasoning_end_str=END+'</think>')))")
   F=(--moe-backend humming --linear-backend humming --quantization modelopt_fp4 --mamba-backend flashinfer --reasoning-parser nemotron_v3 --reasoning-config "$RC")
 fi
+[ -z "${UNHOLD:-}" ] || python $HERE/farm.py unhold $NAME $KEY
 [ "$(python $HERE/farm.py left $NAME $KEY)" -gt 0 ] || { echo nothing left; exit 0; }
 F+=(--max-model-len ${CTX:-24576} --max-num-seqs "$PAR" --gpu-memory-utilization 0.92 --enable-prefix-caching)
 export URL=http://127.0.0.1:$PORT NGPU=1 FLAGS="${F[*]}" WEIGHTS="maker's NVFP4 checkpoint, run as W4A16 (4-bit weights, 16-bit arithmetic)"

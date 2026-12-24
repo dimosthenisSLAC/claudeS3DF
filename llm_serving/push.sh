@@ -1,0 +1,20 @@
+#!/bin/bash
+# push.sh <request name> [key]: collect the answers so far, check them, push them to the exchange repository
+set -e
+N=$1; K=${2:-muse-glimmer-1.5-medium}; P=/sdf/group/ssrl/dsokaras/llm/env/bin/python
+cd "$(dirname "$0")"; $P farm.py merge $N $K
+cd ~/workstation_exchange; F=s3df/answers/${N}__$K
+S=$($P - $F.jsonl <<'PY'
+import json, sys
+A = [json.loads(l) for l in open(sys.argv[1])]
+assert len(A) == len({a['id'] for a in A}), 'an id appears twice'
+print(len(A), 'answers,', sum(a['finish'] == 'length' for a in A), 'cut,', sum(not a['answer'].strip() for a in A), 'empty,', sum(not a.get('reasoning', '').strip() for a in A), 'without reasoning,', sum('prompt_sha256' in a for a in A), 'with prompt hash')
+PY
+)
+echo "$S"; git add $F.jsonl $F.settings.json
+git diff --cached --quiet && { echo nothing new; exit 0; }
+git commit -q -m "S3DF: $N, $K: $S
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014SPw8AhqhydpfwNemxDc33"
+git pull -q --rebase; git push -q; git log --oneline -1

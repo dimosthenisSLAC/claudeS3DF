@@ -2,6 +2,7 @@
     python farm.py left <NAME> <KEY>              how many requests nobody has answered or claimed
     python farm.py release <NAME> <KEY>           frees the claims of jobs that are gone; run it only by hand
     python farm.py skip <NAME> <KEY> <text>       no job asks the ids with this text any more; what is answered or being asked stays
+    python farm.py hold <NAME> <KEY> <run>        ids of this run (third field) and later wait, running jobs go around them; unhold frees them (UNHOLD=1 sbatch ...)
     python farm.py merge <NAME> <KEY> [level]     checks and writes answers/NAME__KEY[__level].jsonl into the exchange repository"""
 import collections, glob, json, lzma, os, subprocess, sys, time
 
@@ -57,7 +58,7 @@ if __name__ == '__main__':
         alive = set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
         n = 0
         for i in claimed(d) - set(A):
-            if open(f'{d}/claims/{i}').read() not in alive | {'skip'}:
+            if open(f'{d}/claims/{i}').read() not in alive | {'skip', 'hold'}:
                 os.remove(f'{d}/claims/{i}')
                 n += 1
         print('released', n)
@@ -65,6 +66,21 @@ if __name__ == '__main__':
         os.makedirs(d + '/claims', exist_ok=True)
         I = [r['id'] for r in R if sys.argv[4] in r['id']]
         print('ids', len(I), 'blocked', sum(claim(d, i, 'skip') for i in I if i not in A), 'answered or being asked', sum(i in A or open(f'{d}/claims/{i}').read() != 'skip' for i in I))
+    if what == 'hold':
+        os.makedirs(d + '/claims', exist_ok=True)
+        I = [r['id'] for r in R if int(r['id'].split('__')[2]) >= int(sys.argv[4])]
+        n = sum(claim(d, i, 'hold') for i in I if i not in A)
+        print('ids', len(I), 'on hold', n, 'answered or being asked', len(I) - n, 'earlier runs', len(R) - len(I))
+    if what == 'unhold':
+        n = 0
+        for i in claimed(d) - set(A):
+            try:
+                if open(f'{d}/claims/{i}').read() == 'hold':
+                    os.remove(f'{d}/claims/{i}')
+                    n += 1
+            except FileNotFoundError:                            # another job that starts now was faster
+                pass
+        print('freed', n)
     if what == 'merge':
         level = sys.argv[4] if len(sys.argv) > 4 else None
         ids = [r['id'] for r in R if level in (None, r['id'].split('__')[1])]
