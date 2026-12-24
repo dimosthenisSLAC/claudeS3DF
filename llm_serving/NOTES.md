@@ -36,7 +36,7 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 
 **Trial in front of a file:** `gate.py prepare <name> <key> <N>`, one job for the trial, then the other jobs with `GATE="<N> <needed>" GATE_FORM='<regex>' sbatch -d afterany:<trial job> ...`; they free the rest only if the trial passes. Same options in the environment for all of these steps: `GATE_ORDER=file` (first N lines, not only run 0), `GATE_LINES=all` (answers of several lines), `GATE_ARMS='{"arm": "regex", ...}'` (N and needed count per arm).
 
-**Aborted requests (24 December 2026):** a server that is being stopped (preemption) returns its open requests as `finish: abort` with a partial or empty answer. 95 such lines of final_hard were pushed (b98bacda) and corrected 5 minutes later (d29c9d76). ask.py and farm.py now accept only `stop` and `length`; the raw lines stay in `runs/`.
+**Aborted requests (24 December 2026):** a server that is being stopped (preemption) returns its open requests as `finish: abort` with a partial or empty answer. 95 such lines of final_hard were pushed (b98bacda) and corrected two minutes later (d29c9d76). ask.py and farm.py now accept only `stop` and `length`; the raw lines stay in `runs/`.
 
 **Times:** `card_minutes` in settings.json is the figure to use; wall times include pauses. 1.1 to 5.3 s per request on one card with 96 in parallel, depending on the length.
 
