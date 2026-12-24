@@ -12,6 +12,8 @@ def trial(name, n):
 
 def good(answer, rx):
     L = [l for l in answer.split('\n') if l.strip()]
+    if os.environ.get('GATE_LINES') == 'all':                      # GATE_LINES=all: one or more lines, and every one must match
+        return bool(L) and all(re.search(rx, l) for l in L)
     return len(L) == 1 and re.search(rx, L[0]) is not None
 
 
