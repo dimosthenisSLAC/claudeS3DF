@@ -31,11 +31,12 @@ async def main(name, key, n):
     queue, start, failed, times = iter(todo), time.time(), {}, []
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     out = open(dst, 'a')
-    settings(M, dst, stamp, n, 0, 0)
+    rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id'
+    settings(M, dst, stamp, n, 0, 0, rule)
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=3600), connector=aiohttp.TCPConnector(limit=0),
                                      headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
         async def one(r):
-            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=seed(r['id']), **SAMPLING, **M['think'])
+            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **SAMPLING, **M['think'])
             for k in range(3):
                 t = time.time()
                 try:
@@ -44,7 +45,7 @@ async def main(name, key, n):
                             raise RuntimeError(f'{h.status} {(await h.text())[:300]}')
                         d = await h.json()
                     c, u = d['choices'][0], d['usage']
-                    out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
+                    out.write(json.dumps(dict(id=r['id'], answer=c['message'].get('content') or '', reasoning=c['message'].get('reasoning') or '', finish=c['finish_reason'], tokens_in=u['prompt_tokens'],
                                               tokens_out=u['completion_tokens'], seconds=round(time.time() - t, 1)), ensure_ascii=False) + '\n')
                     out.flush()
                     times.append((time.time() - start, u['completion_tokens']))
@@ -61,7 +62,7 @@ async def main(name, key, n):
                     await one(r)
         await asyncio.gather(*(worker() for _ in range(n)))
     wall = time.time() - start
-    settings(M, dst, stamp, n, len(times), wall)
+    settings(M, dst, stamp, n, len(times), wall, rule)
     A = farm.answers(d)
     mine = [json.loads(l) for l in open(dst)]
     k = int(len(times) * 0.7)
@@ -70,9 +71,9 @@ async def main(name, key, n):
                           mean_out=round(sum(a['tokens_out'] for a in mine) / max(1, len(mine))), answered_by_all=len(A), of=len(R), failed={i: e for i, e in failed.items() if i not in A})), flush=True)
 
 
-def settings(M, dst, stamp, n, asked, wall):
+def settings(M, dst, stamp, n, asked, wall, rule):
     json.dump(dict(model=M['repo'], revision=M['revision'], weights=os.environ.get('WEIGHTS', ''), server=os.environ.get('SERVER', ''), server_flags=os.environ.get('FLAGS', ''),
-                   sampling=dict(SAMPLING, seed='1000 + the seed in the id'), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
+                   sampling=dict(SAMPLING, seed=rule), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
                    gpu=os.environ.get('GPU', ''), gpus=1, parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
                    asked_in_this_run=asked, seconds_of_this_run=round(wall, 1)), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
 

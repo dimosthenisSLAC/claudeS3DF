@@ -7,6 +7,7 @@
 #SBATCH --time=02:30:00
 #SBATCH --job-name=llm-ask
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
+# CTX=40960 sbatch ... for prompts of up to 24,000 tokens (answer 16,000)
 # sbatch serve_ask.sbatch <request name> <muse|nemotron> [parallel]
 # One card, one server; several jobs may share one file (farm.py). 2 CPUs and 24 GB fit beside other jobs on the ada nodes.
 set -u; SRV=
@@ -25,12 +26,13 @@ if [ "$WHICH" = muse ]; then
   F=(--reasoning-parser muse_glimmer --limit-mm-per-prompt '{"image":0,"video":0}')
 else
   KEY=nemotron-3.5-lightning-30b-2k; M=$B/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+  export CUDA_HOME=/sdf/group/ssrl/dsokaras/sw/nvhpc/Linux_x86_64/26.1/cuda/13.1      # compiles what is not precompiled
   export VLLM_HUMMING_MOE_GEMM_TYPE=indexed PYTHONPATH=$B/fi_kernels FLASHINFER_WORKSPACE_BASE=$T   # precompiled kernels; home is full
   RC=$(python -c "import json,sys; sys.path.insert(0,'$HERE'); from ask import END; print(json.dumps(dict(reasoning_start_str='<think>',reasoning_end_str=END+'</think>')))")
   F=(--moe-backend humming --linear-backend humming --quantization modelopt_fp4 --mamba-backend flashinfer --reasoning-parser nemotron_v3 --reasoning-config "$RC")
 fi
 [ "$(python $HERE/farm.py left $NAME $KEY)" -gt 0 ] || { echo nothing left; exit 0; }
-F+=(--max-model-len 24576 --max-num-seqs "$PAR" --gpu-memory-utilization 0.92 --enable-prefix-caching)
+F+=(--max-model-len ${CTX:-24576} --max-num-seqs "$PAR" --gpu-memory-utilization 0.92 --enable-prefix-caching)
 export URL=http://127.0.0.1:$PORT NGPU=1 FLAGS="${F[*]}" WEIGHTS="maker's NVFP4 checkpoint, run as W4A16 (4-bit weights, 16-bit arithmetic)"
 export GPU="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)" SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')"
 echo "$(hostname) $GPU $SERVER"; date
