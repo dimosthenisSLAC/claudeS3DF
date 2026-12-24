@@ -42,6 +42,10 @@ if __name__ == '__main__':
             ok = sum(good(a['answer'], rx) for a in H)
             passed = passed and len(H) == n and ok >= int(sys.argv[5])
             print(f'GATE {name} {g}: {ok} of {len(H)} trial answers have the form, {n} asked, {sys.argv[5]} needed')
+        if os.environ.get('GATE_STRICT'):                        # GATE_STRICT=1: besides the form, every trial answer ended with stop and is not empty
+            bad = sum(a['finish'] != 'stop' or not a['answer'].strip() for a in have)
+            passed = passed and not bad
+            print(f'GATE {name}: {bad} of {len(have)} trial answers cut or empty, 0 allowed')
         print(f'GATE {name}:', 'PASSED' if passed else 'FAILED, the rest stays on hold')
         if passed:
             freed = 0
