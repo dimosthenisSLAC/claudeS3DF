@@ -64,3 +64,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **q15_studies (336), q15_bundles (36), 24 December 2026, Muse, preemptable:** long prompts. Studies up to 20,376 tokens: `CTX=40960`, parallel 40. Bundles up to 84,304 tokens: `CTX=106496`, parallel 12, one L40S. The model allows 1,048,576.
 
 **q15_versions (248), 24 December 2026, Muse, preemptable:** long and short prompts mixed (up to 75,929 tokens), all with `CTX=106496`, parallel 16.
+
+**q15_labels2 (112), 24 December 2026, Muse, preemptable:** `CTX=40960`, parallel 40.
