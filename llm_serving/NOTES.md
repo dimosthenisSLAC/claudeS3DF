@@ -65,4 +65,4 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 
 **q15_versions (248), 24 December 2026, Muse, preemptable:** long and short prompts mixed (up to 75,929 tokens), all with `CTX=106496`, parallel 16.
 
-**q15_labels2 (112), 24 December 2026, Muse, preemptable:** `CTX=40960`, parallel 40.
+**q15_labels2 (112), q15_labels3 (336), 24 December 2026, Muse, preemptable:** `CTX=40960`, parallel 40.
