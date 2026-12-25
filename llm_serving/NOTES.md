@@ -59,4 +59,4 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 
 **Done on 24 December 2026, afternoon, Muse, preemptable only:** schema_short (616; 208 "three|def" ids skipped on request, replaced by schema_three), schema_three, schema_said, schema_dose, schema_long (`CTX=49152`, parallel 40, prompts up to about 27,000 tokens), schema_keep, schema_keep_again: complete. Our jobs were preempted often; `until_done.sh` finished the files.
 
-**Evening of 24 December 2026, Muse, preemptable:** grounds (2,140), round2 (5,330, same settings as grounds, handed back as .xz), latency (63): complete. latency: `until_done.sh latency 1`, one L40S, one request at a time: median 14.2 s, 6.7 to 64.9 s, 41 tokens/s.
+**Evening of 24 December 2026, Muse, preemptable:** grounds (2,140), round2 (5,330, same settings as grounds; 14.6 MB, so plain .jsonl), latency (63): complete. latency: `until_done.sh latency 1`, one L40S, one request at a time: median 14.2 s, 6.7 to 64.9 s, 41 tokens/s.
