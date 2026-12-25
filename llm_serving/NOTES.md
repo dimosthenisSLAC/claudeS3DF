@@ -70,3 +70,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **q19 files, night to 25 December 2026, Muse, preemptable:** q19_labels (540, `CTX=40960`, parallel 40), q19_bundles (108, up to 87,645 tokens, `CTX=106496`, parallel 12), q19_studies (540, up to 38,938 tokens, `CTX=65536`, parallel 40): complete. Sealed test: do not read or summarise the answers.
 
 **e1_commitments (96), e2_belonging (48), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete.
+
+**e3_kinds (108), e4_whole (108), e6_partners (82), e7_partner_rule (57), 25 December 2026, Muse, preemptable:** complete. `CTX=65536`, parallel 40; e4_whole `CTX=68608`, parallel 24 (longest prompt 51,546 tokens + 151 added by the server + 16,000). e5_partners was stopped on request (faulty prompts) and not pushed; e6_partners replaces it.
