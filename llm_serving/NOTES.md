@@ -66,3 +66,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **q15_versions (248), 24 December 2026, Muse, preemptable:** long and short prompts mixed (up to 75,929 tokens), all with `CTX=106496`, parallel 16.
 
 **q15_labels2 (112), q15_labels3 (336), 24 December 2026, Muse, preemptable:** `CTX=40960`, parallel 40.
+
+**q19 files, night to 25 December 2026, Muse, preemptable:** q19_labels (540, `CTX=40960`, parallel 40), q19_bundles (108, up to 87,645 tokens, `CTX=106496`, parallel 12), q19_studies (540, up to 38,938 tokens, `CTX=65536`, parallel 40): complete. Sealed test: do not read or summarise the answers.
