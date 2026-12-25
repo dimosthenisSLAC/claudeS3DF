@@ -24,7 +24,8 @@ def sampling(M):
 
 
 def seed(i):                       # case__level__seed__test, the workstation used 1000 + seed
-    return 1000 + int(i.split('__')[2])
+    f = i.split('__')
+    return 1000 + int(f[2]) if len(f) > 2 and f[2].isdigit() else None      # None: no seed is sent, the server draws at random
 
 
 async def main(name, key, n):
@@ -38,12 +39,14 @@ async def main(name, key, n):
     queue, start, failed, times = iter(todo), time.time(), {}, []
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     out = open(dst, 'a')
-    rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id'
+    rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id' if seed(R[0]['id']) is not None else 'none given, none sent'
     settings(M, dst, stamp, n, 0, 0, rule)
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6 * 3600), connector=aiohttp.TCPConnector(limit=0),
                                      headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
         async def one(r):
             b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **sampling(M), **M['think'])
+            if b['seed'] is None:
+                del b['seed']
             for k in range(3):
                 t = time.time()
                 try:
