@@ -62,3 +62,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **Evening of 24 December 2026, Muse, preemptable:** grounds (2,140), round2 (5,330, same settings as grounds; 14.6 MB, so plain .jsonl), latency (63): complete. latency: `until_done.sh latency 1`, one L40S, one request at a time: median 14.2 s, 6.7 to 64.9 s, 41 tokens/s.
 
 **q15_studies (336), q15_bundles (36), 24 December 2026, Muse, preemptable:** long prompts. Studies up to 20,376 tokens: `CTX=40960`, parallel 40. Bundles up to 84,304 tokens: `CTX=106496`, parallel 12, one L40S. The model allows 1,048,576.
+
+**q15_versions (248), 24 December 2026, Muse, preemptable:** long and short prompts mixed (up to 75,929 tokens), all with `CTX=106496`, parallel 16.
