@@ -11,9 +11,10 @@ for try in $(seq 30); do
   sleep 10; ST=$(sacct -nX -j $J -o state%20 | sort | uniq -c | tr -s ' \n' ' '); $P farm.py release $N $K; L=$($P farm.py left $N $K)
   echo "$(date +%T) $J:$ST| open: $L"
   [ "$L" = 0 ] && { flock ~/.push_exchange.lock ./push.sh $N && $P - $N <<'Y'
-import sys, os, json, hashlib; sys.path.insert(0, os.getcwd()); import farm
+import sys, os, json, hashlib, lzma; sys.path.insert(0, os.getcwd()); import farm
 n = sys.argv[1]; Q = {r['id']: hashlib.sha256(r['prompt'].encode()).hexdigest() for r in farm.requests(n)}
-A = [json.loads(l) for l in open(f'{farm.X}/answers/{n}__muse-glimmer-1.5-medium.jsonl')]
+p = f'{farm.X}/answers/{n}__muse-glimmer-1.5-medium.jsonl'
+A = [json.loads(l) for l in (open(p) if os.path.exists(p) else lzma.open(p + '.xz', 'rt'))]
 print(n, 'hash right', sum(a.get('prompt_sha256') == Q[a['id']] for a in A), 'of', len(A), '| requests', len(Q))
 Y
     exit; }

@@ -11,7 +11,9 @@ assert len(A) == len({a['id'] for a in A}), 'an id appears twice'
 print(len(A), 'answers,', sum(a['finish'] == 'length' for a in A), 'cut,', sum(not a['answer'].strip() for a in A), 'empty,', sum(not a.get('reasoning', '').strip() for a in A), 'without reasoning,', sum('prompt_sha256' in a for a in A), 'with prompt hash')
 PY
 )
-echo "$S"; git add $F.jsonl $F.settings.json
+echo "$S"; A=$F.jsonl
+if [ "$(stat -c %s $A)" -gt 20000000 ]; then xz -T1 -kf $A; mv $A /sdf/group/ssrl/dsokaras/llm/runs/${N}__$K.merged; A=$A.xz; fi      # over 20 MB: handed back as .xz
+git add $A $F.settings.json
 git diff --cached --quiet && { echo nothing new; exit 0; }
 git commit -q -m "S3DF: $N, $K: $S
 
