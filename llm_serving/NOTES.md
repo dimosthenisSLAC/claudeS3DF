@@ -76,3 +76,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e8_kind_alone (27), e9_three_parts (54), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete.
 
 **e10_tryout (16), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete. Its lines have no `seed`; ask.py now sends none in that case and the settings file says so (before, it expected a seed in the id and would have stopped).
+
+**e11 to e19 files, 25 December 2026, Muse, preemptable:** e11_definitions (43), e13_pairs (30), e14_properties (80), e15_properties_round_1 (90), e16_pairs_only (30), e17_properties_revised (90), e18_pairs_corrected (3, replaces three ids of e16 in its own file), e19_pairs_from_properties (30): `CTX=65536`, parallel 40. e12_whole_round_2 (96, up to 70,804 tokens): `CTX=87040`, parallel 20. All complete.
