@@ -102,3 +102,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e36_facts (246), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete. Replaces e34_rest.
 
 **e37_whole_round_4 (168), 25 December 2026, Muse, preemptable:** longest prompt 130,820 tokens (12 of about 445,000 characters), `CTX=147456`, parallel 12, two cards, 23 minutes: complete.
+
+**e38_round_4 (927), 26 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, two cards, 26 minutes: complete. Agreed with the paper session: cut or empty answers are pushed as they are and listed, never repeated (there were none).
