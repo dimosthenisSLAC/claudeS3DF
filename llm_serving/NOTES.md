@@ -88,3 +88,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e24_facts_closed (390), e25_facts_short (258), e26_copper_in_three (357), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, two cards. `ASK_FIRST` takes several texts, separated by commas.
 
 **e27_facts_fresh (90), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40. Judged once; do not read or quote the answers, automatic checks only.
+
+**e28_rest_of_preparation (116), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40.
