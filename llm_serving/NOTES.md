@@ -100,3 +100,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e35_open (207), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete. e34_rest (93) was stopped on request after 2 minutes (question text replaced) and not pushed; e36 replaces it.
 
 **e36_facts (246), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete. Replaces e34_rest.
+
+**e37_whole_round_4 (168), 25 December 2026, Muse, preemptable:** longest prompt 130,820 tokens (12 of about 445,000 characters), `CTX=147456`, parallel 12, two cards, 23 minutes: complete.
