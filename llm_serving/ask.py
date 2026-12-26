@@ -2,7 +2,7 @@
     python ask.py <request name> <model key> <parallel>      URL, VLLM_API_KEY and SLURM_JOB_ID come from the environment
 Several jobs can work on the same file, see farm.py.
 Prompts go out unchanged. Only technical failures are sent again; cut answers are kept."""
-import asyncio, hashlib, json, os, sys, time
+import asyncio, hashlib, itertools, json, os, sys, time
 import aiohttp
 import farm
 
@@ -37,7 +37,10 @@ async def main(name, key, n):
     todo = [r for r in R if r['id'] not in done]
     todo.sort(key=lambda r: not any(t in r['id'] for t in os.environ.get('ASK_FIRST', '').split(',')))      # ASK_FIRST=<text>[,<text>]: ids with one of these texts first, the rest in file order
     print(f'{len(R)} requests, {len(done)} already answered, {len(todo)} open or with another job', flush=True)
-    queue, start, failed, times = iter(todo), time.time(), {}, []
+    def my_share():                       # the next request that no job has claimed; the copies of one prompt are claimed together, so that they share the prefix cache of one card
+        for _, g in itertools.groupby(todo, key=lambda r: r.get('group', r['id'])):
+            yield from [r for r in g if farm.claim(d, r['id'], job)]
+    queue, start, failed, times = my_share(), time.time(), {}, []
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     out = open(dst, 'a')
     rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id' if seed(R[0]['id']) is not None else 'none given, none sent'
@@ -71,9 +74,8 @@ async def main(name, key, n):
                     await asyncio.sleep(5 * (k + 1))
 
         async def worker():
-            for r in queue:                       # shared by all workers: the next request that no job has claimed
-                if farm.claim(d, r['id'], job):
-                    await one(r)
+            for r in queue:                       # shared by all workers
+                await one(r)
         await asyncio.gather(*(worker() for _ in range(n)))
     wall = time.time() - start
     settings(M, dst, stamp, n, len(times), wall, rule)

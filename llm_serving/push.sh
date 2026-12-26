@@ -12,7 +12,7 @@ print(len(A), 'answers,', sum(a['finish'] == 'length' for a in A), 'cut,', sum(n
 PY
 )
 echo "$S"; A=$F.jsonl
-if [ "$(stat -c %s $A)" -gt 20000000 ]; then xz -T1 -kf $A; mv $A /sdf/group/ssrl/dsokaras/llm/runs/${N}__$K.merged; A=$A.xz; fi      # over 20 MB: handed back as .xz
+if [ "$(stat -c %s $A)" -gt 20000000 ]; then xz -T1 -kf $A; mv $A /sdf/group/ssrl/dsokaras/llm/runs/${N}__$K.merged; git rm -q --cached --ignore-unmatch $A; A=$A.xz; fi      # over 20 MB: handed back as .xz
 git add $A $F.settings.json
 git diff --cached --quiet && { echo nothing new; exit 0; }
 git commit -q -m "S3DF: $N, $K: $S

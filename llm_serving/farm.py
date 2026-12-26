@@ -16,8 +16,25 @@ def requests(name):
     p = f'{X}/requests/{name}.jsonl'
     f = open(p) if os.path.exists(p) else lzma.open(p + '.xz', 'rt')
     R = [json.loads(l) for l in f]
+    if 'seeds' in R[0]:                                          # one prompt, many seeds: one request per seed, id|seed; SEEDS=n: only the first n seeds of each line
+        n = int(os.environ.get('SEEDS', 0)) or None              # the first 10 seeds of all prompts come first; the copies of a prompt stay together (group)
+        return [dict(id=f"{r['id']}|{s}", prompt=r['prompt'], seed=s, group=(r['id'], b)) for b in (0, 1) for r in pairs(R)
+                for s in (r['seeds'][:n][:10] if b == 0 else r['seeds'][:n][10:])]
     rank = {l: i for i, l in enumerate(LEVELS)}
     return sorted(R, key=lambda r: rank.get(r['id'].split('__')[1], 9)) if name == 'repeats_30' else R      # every other file runs in its own order
+
+
+def pairs(R):
+    """direct|plain|X and direct|rules|X next to each other, otherwise file order: a partial file then has both halves of a paper equally far."""
+    first = {}
+    for i, r in enumerate(R):
+        first.setdefault(half(r['id']), i)
+    return sorted(R, key=lambda r: first[half(r['id'])])
+
+
+def half(i):
+    f = i.split('|')
+    return tuple(f[:1] + f[2:])
 
 
 def answers(d):
@@ -55,7 +72,8 @@ if __name__ == '__main__':
     d = f'{RUNS}/{name}__{key}'
     R, A = requests(name), answers(d)
     if what == 'left':
-        print(sum(r['id'] not in A and r['id'] not in claimed(d) for r in R))
+        C = claimed(d)
+        print(sum(r['id'] not in A and r['id'] not in C for r in R))
     if what == 'release':
         alive = set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
         n = 0

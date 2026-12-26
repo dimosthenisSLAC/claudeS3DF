@@ -1,11 +1,12 @@
 #!/bin/bash
 # [CTX=n] [ASK_FIRST=text in the ids to ask first] [FIRST=job ids, comma separated] [JOBS=n] until_done.sh <request name> [parallel]: free capacity only.
 # Waits for the jobs, sends again what a preempted job left open (always --qos preemptable), pushes when the file is complete.
-# Stops without pushing if jobs ended for another reason than preemption and requests are still open.
+# SEEDS=n: for files with a list of seeds, only the first n seeds of each line (first stage; run it again without SEEDS for the rest).
+# Stops without pushing if jobs ended for another reason than preemption or the time limit and requests are still open.
 N=$1; PAR=${2:-96}; K=muse-glimmer-1.5-medium; J=${FIRST:-}; P=/sdf/group/ssrl/dsokaras/llm/env/bin/python; H=$(cd "$(dirname "$0")" && pwd); cd "$H"
 submit() { J=$(for i in $(seq ${JOBS:-1}); do sbatch --parsable --qos preemptable -x sdfada008 -t 4:00:00 -J $N serve_ask.sbatch $N muse $PAR; done | paste -sd,); echo "$(date +%T) submitted $J"; }
 [ -n "$J" ] || submit
-for try in $(seq 30); do
+for try in $(seq 100); do
   sleep 20
   while Q=$(squeue -h -u $USER -o %i) || { sleep 60; continue; }; grep -qxF "$(tr , '\n' <<< $J)" <<< "$Q"; do sleep 15; done
   sleep 10; ST=$(sacct -nX -j $J -o state%20 | sort | uniq -c | tr -s ' \n' ' '); $P farm.py release $N $K; L=$($P farm.py left $N $K)
@@ -18,7 +19,7 @@ A = [json.loads(l) for l in (open(p) if os.path.exists(p) else lzma.open(p + '.x
 print(n, 'hash right', sum(a.get('prompt_sha256') == Q[a['id']] for a in A), 'of', len(A), '| requests', len(Q))
 Y
     exit; }
-  grep -q PREEMPTED <<< "$ST" || { echo "not a preemption, look at the logs"; exit 1; }
+  grep -qE "PREEMPTED|TIMEOUT" <<< "$ST" || { echo "not a preemption or time limit, look at the logs"; exit 1; }
   submit
 done
-echo "30 rounds, still open"; exit 1
+echo "100 rounds, still open"; exit 1
