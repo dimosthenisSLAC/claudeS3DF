@@ -16,6 +16,8 @@ def requests(name):
     p = f'{X}/requests/{name}.jsonl'
     f = open(p) if os.path.exists(p) else lzma.open(p + '.xz', 'rt')
     R = [json.loads(l) for l in f]
+    only = tuple(t for t in os.environ.get('ONLY', '').split(',') if t)      # ONLY=<start>[,<start>]: only ids that start like this (first stage of a file)
+    R = [r for r in R if r['id'].startswith(only)] if only else R
     if 'seeds' in R[0]:                                          # one prompt, many seeds: one request per seed, id|seed; SEEDS=n: only the first n seeds of each line
         n = int(os.environ.get('SEEDS', 0)) or None              # the first 10 seeds of all prompts come first; the copies of a prompt stay together (group)
         return [dict(id=f"{r['id']}|{s}", prompt=r['prompt'], seed=s, group=(r['id'], b)) for b in (0, 1) for r in pairs(R)

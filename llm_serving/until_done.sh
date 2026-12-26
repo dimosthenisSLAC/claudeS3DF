@@ -2,6 +2,7 @@
 # [CTX=n] [ASK_FIRST=text in the ids to ask first] [FIRST=job ids, comma separated] [JOBS=n] until_done.sh <request name> [parallel]: free capacity only.
 # Waits for the jobs, sends again what a preempted job left open (always --qos preemptable), pushes when the file is complete.
 # SEEDS=n: for files with a list of seeds, only the first n seeds of each line (first stage; run it again without SEEDS for the rest).
+# ONLY='<start>[,<start>]': only the ids that start like this (first stage; run it again without ONLY for the rest).
 # Stops without pushing if jobs ended for another reason than preemption or the time limit and requests are still open.
 N=$1; PAR=${2:-96}; K=muse-glimmer-1.5-medium; J=${FIRST:-}; P=/sdf/group/ssrl/dsokaras/llm/env/bin/python; H=$(cd "$(dirname "$0")" && pwd); cd "$H"
 submit() { J=$(for i in $(seq ${JOBS:-1}); do sbatch --parsable --qos preemptable -x sdfada008 -t 4:00:00 -J $N serve_ask.sbatch $N muse $PAR; done | paste -sd,); echo "$(date +%T) submitted $J"; }
