@@ -35,7 +35,7 @@ async def main(name, key, n):
     dst, R = f'{d}/{job}.jsonl', farm.requests(name)
     done = set(farm.answers(d))
     todo = [r for r in R if r['id'] not in done]
-    todo.sort(key=lambda r: os.environ.get('ASK_FIRST', '') not in r['id'])      # ASK_FIRST=<text>: ids with this text first, the rest in file order
+    todo.sort(key=lambda r: not any(t in r['id'] for t in os.environ.get('ASK_FIRST', '').split(',')))      # ASK_FIRST=<text>[,<text>]: ids with one of these texts first, the rest in file order
     print(f'{len(R)} requests, {len(done)} already answered, {len(todo)} open or with another job', flush=True)
     queue, start, failed, times = iter(todo), time.time(), {}, []
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
