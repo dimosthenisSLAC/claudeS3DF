@@ -1,5 +1,5 @@
 #!/bin/bash
-# [CTX=n] [FIRST=job ids, comma separated] [JOBS=n] until_done.sh <request name> [parallel]: free capacity only.
+# [CTX=n] [ASK_FIRST=text in the ids to ask first] [FIRST=job ids, comma separated] [JOBS=n] until_done.sh <request name> [parallel]: free capacity only.
 # Waits for the jobs, sends again what a preempted job left open (always --qos preemptable), pushes when the file is complete.
 # Stops without pushing if jobs ended for another reason than preemption and requests are still open.
 N=$1; PAR=${2:-96}; K=muse-glimmer-1.5-medium; J=${FIRST:-}; P=/sdf/group/ssrl/dsokaras/llm/env/bin/python; H=$(cd "$(dirname "$0")" && pwd); cd "$H"
