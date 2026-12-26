@@ -82,3 +82,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e22_properties_round_2 (72), 25 December 2026:** judged once; do not look at the answers beyond the usual checks (complete, not cut, hashes).
 
 **e20_pairs_reworded (90), e21_pairs_final_candidates (60), e22_properties_round_2 (72), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40.
+
+**e23_facts_trial (270), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, `ASK_FIRST=learn` (asks the ids with this text first).
