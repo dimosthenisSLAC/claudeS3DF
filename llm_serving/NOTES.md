@@ -92,3 +92,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e28_rest_of_preparation (116), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40.
 
 **e29_whole_round_3 (60, up to 58,312 tokens, `CTX=74752`, parallel 20), e30_round_3 (141, `CTX=65536`, parallel 40), 25 December 2026, Muse, preemptable.** Automatic checks only, do not read the answers.
+
+**e31_names (378), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, two cards. Automatic checks only, do not read the answers.
