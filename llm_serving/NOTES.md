@@ -96,3 +96,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e31_names (378), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, two cards. Automatic checks only, do not read the answers.
 
 **e32_names2 (1,647, very short, parallel 96), e33_names_round_3 (189, parallel 40), 25 December 2026, Muse, preemptable:** `CTX=65536`. Automatic checks only, do not read the answers.
+
+**e35_open (207), 25 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40: complete. e34_rest (93) was stopped on request after 2 minutes (question text replaced) and not pushed; e36 replaces it.
