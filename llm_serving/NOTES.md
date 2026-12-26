@@ -104,3 +104,5 @@ Python: `/sdf/group/ssrl/dsokaras/llm/env/bin/python`. Models, logs and runs: `/
 **e37_whole_round_4 (168), 25 December 2026, Muse, preemptable:** longest prompt 130,820 tokens (12 of about 445,000 characters), `CTX=147456`, parallel 12, two cards, 23 minutes: complete.
 
 **e38_round_4 (927), 26 December 2026, Muse, preemptable:** `CTX=65536`, parallel 40, two cards, 26 minutes: complete. Agreed with the paper session: cut or empty answers are pushed as they are and listed, never repeated (there were none).
+
+**e39_direct (288 prompts, 30 seeds each, 8,640 answers), 26 December 2026, Muse, preemptable:** lines have `seeds` (a list); farm.py makes one request per seed, id `<id>|<seed>`, first 10 seeds of all prompts first, plain and rules of a paper next to each other; the copies of a prompt stay on one card (about 90% prefix cache hits). Longest prompt 130,879 tokens: `CTX=147456`, parallel 64. First stage `SEEDS=10 CTX=147456 JOBS=2 ./until_done.sh e39_direct 64`: 2,880 complete, 135.8 card minutes; then the same without `SEEDS`. May be extended to 100 seeds: keep window and parallel, otherwise the merge refuses different settings.
