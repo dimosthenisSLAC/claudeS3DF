@@ -6,7 +6,7 @@ import asyncio, hashlib, itertools, json, os, sys, time
 import aiohttp
 import farm
 
-SAMPLING = dict(temperature=1.0, top_p=0.95, top_k=64, max_tokens=16000)      # as in benchmark_steps/run.py
+SAMPLING = dict(temperature=1.0, top_p=0.95, top_k=64, max_tokens=int(os.environ.get('MAXTOK') or 16000))      # as in benchmark_steps/run.py; MAXTOK=32000 only for files that ask for it (e57 and the writer files after it)
 END = '\n\nThe thinking budget is used up. I stop thinking now and give the final answer in exactly the form asked for.\n'
 MODELS = {
     'muse-glimmer-1.5-medium': dict(repo='meta-models/Muse-Glimmer-1.5-30B-NVFP4', revision='10be8b0abc62ea899ac715f7d9ad29517b203604',

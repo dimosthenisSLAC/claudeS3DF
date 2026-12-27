@@ -164,3 +164,5 @@ e54 turned, order, words complete (2,630 answers pushed at 04:18). e53 rest on b
 e53_gate19: 3,190 complete, 76.5 card minutes. e54 plain on both cards since 04:39.
 
 **e55_hard_lookalikes (291 prompts, 10 seeds, 2,910 answers), e56_hard_lookalikes_plain (582, 5 seeds, 2,910), e57_writer_contrasts (2, 4 seeds, 8 answers), 27 December 2026, Muse, preemptable:** settings of e53 (`XZ=1 CTX=147456`, parallel 64), longest prompt 31,319 tokens. Order: e54 plain, e57 (the waiting e55 and e56 jobs were held with `scontrol hold` until it started, then released), e55, e56. More small writer files (e58, e59, ...) follow. For the methods section: `s3df/MODEL_IDENTITY.md` in the exchange repository; weights computed on roma, equal to the Hugging Face sums.
+
+Writer files (e57 and the ones after it): `MAXTOK=32000` in front of `until_done.sh` (new in ask.py, default 16,000). Judging files never set it. e57: `MAXTOK=32000 XZ=1 CTX=147456 JOBS=1 ./until_done.sh e57_writer_contrasts 64`.
