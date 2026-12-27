@@ -216,3 +216,5 @@ e63_writer: 32 complete.
 **e64_writer (1 prompt, 4 seeds, 4 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, 25,640 tokens. Two judging files follow later.
 
 e64_writer: 4 complete. Nothing of the paper is open.
+
+**e65_writer (1 prompt, 4 seeds, 4 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, 25,654 tokens; repair of e64.
