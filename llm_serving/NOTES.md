@@ -156,3 +156,5 @@ e50_rehearsal: 3,600 complete (670 skipped on request), 83.0 card minutes. e53 o
 **e54_gate15 (431 prompts, 10 seeds, 4,310 answers), 27 December 2026, Muse, preemptable:** second gate request, longest prompt 21,351 tokens, settings of e53. Order: e53 listed, e54 listed (1,680), each pushed when complete, then the other groups of both. For this the other groups of e53 are on hold (claims with the text `hold`): the e53 jobs end after listed and e54 takes the cards. After e54 listed: `python farm.py unhold e53_gate19 muse-glimmer-1.5-medium`, then start e53 again (same command as before).
 
 e53 listed: 1,230 complete, pushed at 03:49 (partial file, 1,332 answers). The other 1,858 are on hold until e54 listed is complete.
+
+e54 listed: 1,680 complete, pushed at 04:11 (partial file, 2,035 answers). Now: e53 freed and queued behind e54; e54 `|plain|` (1,680) on hold, so that the order is e54 turned/order/words, e53 turned/order/words/plain, e54 plain. When the e54 jobs end (the script then pushes a partial file): `python farm.py unhold e54_gate15 muse-glimmer-1.5-medium` and start e54 again (same command, `JOBS=2`).
