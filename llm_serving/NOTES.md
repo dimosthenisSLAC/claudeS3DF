@@ -204,3 +204,5 @@ e593_muse_wrote_15: 1,600 complete. Then e594.
 e594_muse_wrote_19: 2,140 complete. Then e61.
 
 e61_writer_contrasts: 8 complete. Nothing of the paper is open; e62 follows.
+
+**e62_writer (7 prompts, 4 seeds, 28 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 24,382 tokens. e63 (about 6 prompts) follows.
