@@ -1,6 +1,6 @@
 #!/bin/bash
-#SBATCH --account=lcls:prjisaac01
-#SBATCH --partition=milano
+#SBATCH --account=lcls:default
+#SBATCH --partition=roma
 #SBATCH --qos=preemptable
 #SBATCH --requeue
 #SBATCH --open-mode=append
@@ -10,10 +10,11 @@
 #SBATCH --job-name=get-model
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
 # sbatch get_model.sbatch <repo> <revision> <folder>: download from Hugging Face, then compare every file with the published checksum. A stopped job goes on where it was.
+# roma: its nodes reach huggingface.co; milano, torino, ada and ampere do not (tried 26 December 2026).
 set -eu; REPO=$1 REV=$2 DST=$3; B=/sdf/group/ssrl/dsokaras/llm
 T=$(mktemp -d "${TMPDIR:-/tmp}/get.XXXXXX"); trap 'rm -rf "$T"' EXIT
 export PATH=$B/env/bin:$PATH HF_HOME=$T HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_PROGRESS_BARS=1
-hostname; date; mkdir -p "$DST"
+hostname; date; curl -s -o /dev/null -m 20 --retry 3 https://huggingface.co || { echo "no way to huggingface.co from here"; exit 1; }; mkdir -p "$DST"
 for k in 1 2 3 4 5; do hf download "$REPO" --revision "$REV" --local-dir "$DST" --max-workers 8 && break; [ $k -lt 5 ] || exit 1; sleep 60; done
 date; du -sh "$DST"
 python - "$REPO" "$REV" "$DST" <<'P'
