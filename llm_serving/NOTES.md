@@ -192,3 +192,5 @@ e591 and e592 withdrawn by the paper session (fault in some predictions), our jo
 **e60_writer_repairs (3 prompts, 4 seeds, 12 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, running since 06:13; took one e56 card (job 51213952 stopped, its 68 open requests freed with `farm.py release`), a new e56 job 51215677 waits.
 
 e60_writer_repairs: 12 complete. e56 goes on.
+
+**e593_muse_wrote_15 (160 prompts, 1,600 answers), e594_muse_wrote_19 (214, 2,140), 10 seeds, 27 December 2026, Muse, preemptable:** corrected files in place of e591 and e592; limit 16,000, longest prompt 24,268 tokens, settings of e53. Queued behind e56, e593 first.
