@@ -224,3 +224,5 @@ e65_writer: 4 complete. Nothing of the paper is open.
 **e66_muse_wrote_15_again (187 prompts, 10 seeds, 1,870 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 23,634 tokens, settings of e593. A second file (coatings question) follows.
 
 **e67_muse_wrote_19_again (178 prompts, 10 seeds, 1,780 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 23,298 tokens, settings of e66, queued behind it. Nothing more planned after it for the moment.
+
+e66_muse_wrote_15_again: 1,870 complete. Then e67.
