@@ -210,3 +210,5 @@ e61_writer_contrasts: 8 complete. Nothing of the paper is open; e62 follows.
 e62_writer: 28 complete. e63 follows.
 
 **e63_writer (8 prompts, 4 seeds, 32 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 25,916 tokens. Perhaps one more small writer file, then two judging files of the size of e593 and e594.
+
+e63_writer: 32 complete.
