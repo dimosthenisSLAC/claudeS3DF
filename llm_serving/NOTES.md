@@ -176,3 +176,5 @@ e57: 8 complete, 3,047 to 8,512 tokens with reasoning, 3.9 card minutes. DeepSee
 Correction: the DeepSeek test was NOT requeued. The cluster has PreemptMode=CANCEL, `--requeue` does nothing after a preemption. New `until_started.sh deepseek_start_test.sbatch` submits it again each time; time limit now 1 h. At the stop 19 of 48 files were loaded after 5 minutes.
 
 e55_hard_lookalikes: 2,910 complete. e58 running since 05:36, then e56. DeepSeek test: second try (51211334) preempted after 1 minute, resubmitted by the script.
+
+e58_writer_predictions: 48 complete. e56 goes on.
