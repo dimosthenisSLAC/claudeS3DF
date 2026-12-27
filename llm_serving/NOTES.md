@@ -128,3 +128,5 @@ e44 A.real + A.read: 6,260 complete, 133.1 card minutes. e40 C now runs with `JO
 New order from the paper session (26 December, 22:50): e46 N.link first, then e45 A.formal, then e40 C. e40 C stopped by us at 22:53 with 1,408 open (job 51176728), so that N.link gets its card. Start again when e46 or e45 is done: `CTX=147456 JOBS=1 ./until_done.sh e40_fixed 64`. A follow-up file of the size of e46 may come tonight.
 
 **e48_strict_control (313 prompts, 5 seeds, 1,565 answers), 26 December 2026, Muse, preemptable:** longest prompt 29,256 tokens, `CTX=147456`, parallel 64. Goes before everything else, then e40 C. The announced follow-up to e46 is cancelled. e46 N.link and e45 A.formal were almost complete at 23:22 and were left to finish.
+
+e46_link: 6,260 complete, 99.6 card minutes. Note: while a job runs, `farm.py left` does not count requests that are being answered; 0 open can still mean a few long answers in work.
