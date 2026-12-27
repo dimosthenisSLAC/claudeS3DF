@@ -186,3 +186,5 @@ e59_writer_repairs: 16 complete. e56 goes on.
 **e591_muse_wrote_15 (165 prompts, 10 seeds, 1,650 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 24,268 tokens, settings of e53; queued behind e56. sha256 starts with bd0d97a5ff17db0a (none was given). e592 of the same kind follows.
 
 **e592_muse_wrote_19 (231 prompts, 10 seeds, 2,310 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 58,204 tokens (fits), settings of e591, queued behind it.
+
+e591 and e592 withdrawn by the paper session (fault in some predictions), our jobs cancelled, nothing pushed. Corrected files come as e593 and e594, after a small writer file e60_writer_repairs (`MAXTOK=32000`, may go in front). e56 goes on.
