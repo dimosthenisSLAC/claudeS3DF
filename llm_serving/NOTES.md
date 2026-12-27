@@ -132,3 +132,5 @@ New order from the paper session (26 December, 22:50): e46 N.link first, then e4
 e46_link: 6,260 complete, 99.6 card minutes. Note: while a job runs, `farm.py left` does not count requests that are being answered; 0 open can still mean a few long answers in work.
 
 e45_formal, first part (A.formal): 3,130 complete, 68.1 card minutes. Running: e48, e40 C (one card each). Queued: e45 `ONLY='fix|A.formal,fix|A.formlong'`. Then e44 all, e45 all, rest of e42.
+
+26 December, late: the paper session dropped e45 A.formlong, the N groups of e44 and e45 and the rest of e42 (B.open, N.open, C.open). Those answer files stay as pushed (e44 6,260, e45 3,130, e42 6,260). Left: e48, then e40 C. Next will be the first request of the final test, announced with a checksum.
