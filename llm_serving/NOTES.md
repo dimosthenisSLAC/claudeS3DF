@@ -150,3 +150,5 @@ e51_rules: 1,200 complete, 29.2 card minutes.
 e52_listed: 1,200 complete, none cut, 34.1 card minutes. Rest of e50 running since 03:08.
 
 **e53_gate19 (319 prompts, 10 seeds, 3,190 answers), 27 December 2026, Muse, preemptable:** decides whether the final test starts. Longest prompt 30,970 tokens, settings of e50. `XZ=1 ASK_FIRST='|listed|;|turned|;|order|;|words|;|plain|' CTX=147456 JOBS=2 ./until_done.sh e53_gate19 64`, and beside it `./push_first.sh e53_gate19 '|listed|'` (new: waits for all ids with a text, pushes the partial file). A second request of this kind (question 15, 11 papers) follows.
+
+e50_rehearsal: 3,600 complete (670 skipped on request), 83.0 card minutes. e53 on both cards since 03:29.
