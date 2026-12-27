@@ -124,3 +124,5 @@ e44_intent, first part (A.real): 3,130 complete, 62.5 card minutes. When it fini
 e46_link, first part (A.link): 3,130 complete, 70.3 card minutes. e45 A.formal submitted next; e44 A.read (231 open) waits in front of it.
 
 e44 A.real + A.read: 6,260 complete, 133.1 card minutes. e40 C now runs with `JOBS=1` (its script was restarted with `FIRST=51176728`, second job 51176729 cancelled after about a minute), so that the more urgent parts keep a card. Waiting in this order: e45 A.formal, e46 rest (N.link). If the e40 script stops with "not a preemption" and requests are open, start it again.
+
+New order from the paper session (26 December, 22:50): e46 N.link first, then e45 A.formal, then e40 C. e40 C stopped by us at 22:53 with 1,408 open (job 51176728), so that N.link gets its card. Start again when e46 or e45 is done: `CTX=147456 JOBS=1 ./until_done.sh e40_fixed 64`. A follow-up file of the size of e46 may come tonight.
