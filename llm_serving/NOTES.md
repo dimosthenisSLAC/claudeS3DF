@@ -160,3 +160,5 @@ e53 listed: 1,230 complete, pushed at 03:49 (partial file, 1,332 answers). The o
 e54 listed: 1,680 complete, pushed at 04:11 (partial file, 2,035 answers). Now: e53 freed and queued behind e54; e54 `|plain|` (1,680) on hold, so that the order is e54 turned/order/words, e53 turned/order/words/plain, e54 plain. When the e54 jobs end (the script then pushes a partial file): `python farm.py unhold e54_gate15 muse-glimmer-1.5-medium` and start e54 again (same command, `JOBS=2`).
 
 e54 turned, order, words complete (2,630 answers pushed at 04:18). e53 rest on both cards; e54 plain freed and queued behind it.
+
+e53_gate19: 3,190 complete, 76.5 card minutes. e54 plain on both cards since 04:39.
