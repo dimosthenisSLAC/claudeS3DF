@@ -190,3 +190,5 @@ e59_writer_repairs: 16 complete. e56 goes on.
 e591 and e592 withdrawn by the paper session (fault in some predictions), our jobs cancelled, nothing pushed. Corrected files come as e593 and e594, after a small writer file e60_writer_repairs (`MAXTOK=32000`, may go in front). e56 goes on.
 
 **e60_writer_repairs (3 prompts, 4 seeds, 12 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, running since 06:13; took one e56 card (job 51213952 stopped, its 68 open requests freed with `farm.py release`), a new e56 job 51215677 waits.
+
+e60_writer_repairs: 12 complete. e56 goes on.
