@@ -116,3 +116,5 @@ e39_direct, all 30 seeds: complete, 8,640 answers, 332.7 card minutes in all; on
 Download jobs: only roma nodes reach huggingface.co (26 December 2026); milano, torino, ada and ampere time out, so `get_model.sbatch` runs on roma (`lcls:default`). e42 A.open + A.strict: 6,260 complete, 119.9 card minutes. e43_none (120, one card, parallel 12) and e44_intent (9,390; `ONLY` A.real, then + A.read, then all; parallel 64) go in before the rest of e42; group C of e40 runs beside them on one card.
 
 DeepSeek-V4.1-Flash-1214 downloaded (40 minutes with the check): 85 files, all checksums right, `CHECKED` written, 476 GiB. Start test 51160167 waits for four free H200 on sdfhopper101. e45_formal (9,390; `ONLY` A.formal, then + A.formlong, then all) runs after e44, before the rest of e42.
+
+e44_intent, first part (A.real): 3,130 complete, 62.5 card minutes. When it finished, group C of e40 held both cards after a resubmission; its second job (51167996) was cancelled so that e44 A.read gets a card. If the e40 script then stops with "not a preemption", start it again: open requests are asked again.
