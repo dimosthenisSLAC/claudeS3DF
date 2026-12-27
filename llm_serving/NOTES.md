@@ -122,3 +122,5 @@ e44_intent, first part (A.real): 3,130 complete, 62.5 card minutes. When it fini
 **e46_link (626 prompts, 10 seeds, 6,260 answers), 26 December 2026, Muse, preemptable:** longest prompt 40,940 tokens, `CTX=147456`, parallel 64, same settings as e44. New order from the paper session, without stopping what runs: e46 `ONLY='fix|A.link'`, e45 A.formal, e46 all (N.link), e44 A.read, e45 A.formlong, N groups of e44 and e45, rest of e42. e44 A.read and e40 C were already running.
 
 e46_link, first part (A.link): 3,130 complete, 70.3 card minutes. e45 A.formal submitted next; e44 A.read (231 open) waits in front of it.
+
+e44 A.real + A.read: 6,260 complete, 133.1 card minutes. e40 C now runs with `JOBS=1` (its script was restarted with `FIRST=51176728`, second job 51176729 cancelled after about a minute), so that the more urgent parts keep a card. Waiting in this order: e45 A.formal, e46 rest (N.link). If the e40 script stops with "not a preemption" and requests are open, start it again.
