@@ -35,7 +35,8 @@ async def main(name, key, n):
     dst, R = f'{d}/{job}.jsonl', farm.requests(name)
     done = set(farm.answers(d))
     todo = [r for r in R if r['id'] not in done]
-    todo.sort(key=lambda r: not any(t in r['id'] for t in os.environ.get('ASK_FIRST', '').split(',')))      # ASK_FIRST=<text>[,<text>]: ids with one of these texts first, the rest in file order
+    steps = [s.split(',') for s in os.environ.get('ASK_FIRST', '').split(';')]      # ASK_FIRST='<text>[,<text>][;<text>...]': ids with a text of the first step first, then those of the second, the rest in file order
+    todo.sort(key=lambda r: next((i for i, s in enumerate(steps) if any(t in r['id'] for t in s)), len(steps)))
     print(f'{len(R)} requests, {len(done)} already answered, {len(todo)} open or with another job', flush=True)
     def my_share():                       # the next request that no job has claimed; the copies of one prompt are claimed together, so that they share the prefix cache of one card
         for _, g in itertools.groupby(todo, key=lambda r: r.get('group', r['id'])):

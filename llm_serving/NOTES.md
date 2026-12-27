@@ -138,3 +138,5 @@ e45_formal, first part (A.formal): 3,130 complete, 68.1 card minutes. Running: e
 e48_strict_control: 1,565 complete, 18.4 card minutes. Only e40 C is left (1,182 open at 23:40).
 
 e40_fixed, all groups: 18,070 complete, 555.9 card minutes (27 December, 01:50; answer file is .xz). Nothing of the paper is open. DeepSeek start test 51160167 still waits for four H200.
+
+**e50_rehearsal (427 prompts, 10 seeds, 4,270 answers), 27 December 2026, Muse, preemptable:** dress rehearsal before the final test; longest prompt 37,304 tokens, settings of e40 (`CTX=147456`, parallel 64). `XZ=1 ASK_FIRST='|sample|;|strict|,|plain|' CTX=147456 JOBS=2 ./until_done.sh e50_rehearsal 64`. New: `;` in `ASK_FIRST` separates steps; `XZ=1` hands the answers back as .xz whatever their size.
