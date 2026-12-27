@@ -198,3 +198,5 @@ e60_writer_repairs: 12 complete. e56 goes on.
 e56_hard_lookalikes_plain: 2,910 complete. Then e593, e594.
 
 e593_muse_wrote_15: 1,600 complete. Then e594.
+
+**e61_writer_contrasts (2 prompts, 4 seeds, 8 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 23,468 tokens; takes the first free card, e594 is not stopped. sha256 starts with 2b2680ade7bfbce3 (sent back for comparison). e62 follows.
