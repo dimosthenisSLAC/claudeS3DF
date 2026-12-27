@@ -136,3 +136,5 @@ e45_formal, first part (A.formal): 3,130 complete, 68.1 card minutes. Running: e
 26 December, late: the paper session dropped e45 A.formlong, the N groups of e44 and e45 and the rest of e42 (B.open, N.open, C.open). Those answer files stay as pushed (e44 6,260, e45 3,130, e42 6,260). Left: e48, then e40 C. Next will be the first request of the final test, announced with a checksum.
 
 e48_strict_control: 1,565 complete, 18.4 card minutes. Only e40 C is left (1,182 open at 23:40).
+
+e40_fixed, all groups: 18,070 complete, 555.9 card minutes (27 December, 01:50; answer file is .xz). Nothing of the paper is open. DeepSeek start test 51160167 still waits for four H200.
