@@ -168,3 +168,5 @@ e53_gate19: 3,190 complete, 76.5 card minutes. e54 plain on both cards since 04:
 Writer files (e57 and the ones after it): `MAXTOK=32000` in front of `until_done.sh` (new in ask.py, default 16,000). Judging files never set it. e57: `MAXTOK=32000 XZ=1 CTX=147456 JOBS=1 ./until_done.sh e57_writer_contrasts 64`.
 
 e54_gate15: all five groups complete (4,310). e57 running since 04:56, then e55, e56.
+
+e57: 8 complete, 3,047 to 8,512 tokens with reasoning, 3.9 card minutes. DeepSeek start test 51160167 started at 04:58 on sdfhopper101.
