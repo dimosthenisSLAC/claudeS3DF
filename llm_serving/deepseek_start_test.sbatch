@@ -15,8 +15,9 @@
 set -u; SRV=; B=/sdf/group/ssrl/dsokaras/llm; M=/sdf/data/ssrl/chemcat/dsokaras/models/DeepSeek-V4.1-Flash-1214
 [ -e $M/CHECKED ] || { echo "model not complete"; exit 1; }
 T=$(mktemp -d "${TMPDIR:-/tmp}/llm.XXXXXX"); trap '[ -n "$SRV" ] && { kill $SRV; wait $SRV; } 2>/dev/null; rm -rf "$T"' EXIT
-export XDG_CACHE_HOME=$T/xdg VLLM_CACHE_ROOT=$T/vllm TRITON_CACHE_DIR=$T/triton FLASHINFER_WORKSPACE_BASE=$T HF_HOME=$B/cache/hf HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1 OMP_NUM_THREADS=4
+export XDG_CACHE_HOME=$T/xdg VLLM_CACHE_ROOT=$T/vllm TRITON_CACHE_DIR=$T/triton FLASHINFER_WORKSPACE_BASE=$B/cache/flashinfer_h200 HF_HOME=$B/cache/hf HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1 OMP_NUM_THREADS=4
 export PATH=$B/env/bin:$PATH CUDA_HOME=/sdf/group/ssrl/dsokaras/sw/nvhpc/Linux_x86_64/26.1/cuda/13.1 VLLM_ENGINE_READY_TIMEOUT_S=7200
+export CPATH=/sdf/group/ssrl/dsokaras/sw/nvhpc/Linux_x86_64/26.1/math_libs/13.1/targets/x86_64-linux/include      # curand.h; compiled kernels stay in cache/flashinfer_h200
 hostname; date; nvidia-smi --query-gpu=name,driver_version,memory.used,memory.total --format=csv,noheader; ulimit -l; df -h /dev/shm | tail -1
 DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1)
 [ "$DRV" -ge 580 ] || { echo "driver $DRV is too old"; exit 1; }
