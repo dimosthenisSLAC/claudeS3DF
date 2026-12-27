@@ -196,3 +196,5 @@ e60_writer_repairs: 12 complete. e56 goes on.
 **e593_muse_wrote_15 (160 prompts, 1,600 answers), e594_muse_wrote_19 (214, 2,140), 10 seeds, 27 December 2026, Muse, preemptable:** corrected files in place of e591 and e592; limit 16,000, longest prompt 24,268 tokens, settings of e53. Queued behind e56, e593 first.
 
 e56_hard_lookalikes_plain: 2,910 complete. Then e593, e594.
+
+e593_muse_wrote_15: 1,600 complete. Then e594.
