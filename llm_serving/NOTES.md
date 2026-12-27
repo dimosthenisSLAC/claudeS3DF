@@ -178,3 +178,5 @@ Correction: the DeepSeek test was NOT requeued. The cluster has PreemptMode=CANC
 e55_hard_lookalikes: 2,910 complete. e58 running since 05:36, then e56. DeepSeek test: second try (51211334) preempted after 1 minute, resubmitted by the script.
 
 e58_writer_predictions: 48 complete. e56 goes on.
+
+**e59_writer_repairs (4 prompts, 4 seeds, 16 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`; took the card of the second e56 job (51210216, stopped 40 seconds after its start, nothing asked yet); a new one (51213952) waits. e56 watched with `FIRST=51210215,51213952`.
