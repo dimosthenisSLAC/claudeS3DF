@@ -220,3 +220,5 @@ e64_writer: 4 complete. Nothing of the paper is open.
 **e65_writer (1 prompt, 4 seeds, 4 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, 25,654 tokens; repair of e64.
 
 e65_writer: 4 complete. Nothing of the paper is open.
+
+**e66_muse_wrote_15_again (187 prompts, 10 seeds, 1,870 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 23,634 tokens, settings of e593. A second file (coatings question) follows.
