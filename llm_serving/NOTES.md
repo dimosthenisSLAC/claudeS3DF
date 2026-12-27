@@ -120,3 +120,5 @@ DeepSeek-V4.1-Flash-1214 downloaded (40 minutes with the check): 85 files, all c
 e44_intent, first part (A.real): 3,130 complete, 62.5 card minutes. When it finished, group C of e40 held both cards after a resubmission; its second job (51167996) was cancelled so that e44 A.read gets a card. If the e40 script then stops with "not a preemption", start it again: open requests are asked again.
 
 **e46_link (626 prompts, 10 seeds, 6,260 answers), 26 December 2026, Muse, preemptable:** longest prompt 40,940 tokens, `CTX=147456`, parallel 64, same settings as e44. New order from the paper session, without stopping what runs: e46 `ONLY='fix|A.link'`, e45 A.formal, e46 all (N.link), e44 A.read, e45 A.formlong, N groups of e44 and e45, rest of e42. e44 A.read and e40 C were already running.
+
+e46_link, first part (A.link): 3,130 complete, 70.3 card minutes. e45 A.formal submitted next; e44 A.read (231 open) waits in front of it.
