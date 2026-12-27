@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:h200:4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=400G
-#SBATCH --time=03:00:00
+#SBATCH --time=02:00:00
 #SBATCH --requeue
 #SBATCH --open-mode=append
 #SBATCH --job-name=deepseek-test
