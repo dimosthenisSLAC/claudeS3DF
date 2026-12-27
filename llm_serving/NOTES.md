@@ -146,3 +146,5 @@ e50 `|sample` (1,200) complete and pushed at 02:27 as a partial file. **e51_rule
 **e52_listed (120 prompts, 10 seeds, 1,200 answers, longer answers), 27 December 2026, Muse, preemptable:** longest prompt 37,417 tokens, settings of e50 (16,000 tokens for reasoning and answer together). Order: e51, e52, rest of e50 (`ASK_FIRST='|strict|;|plain|'`).
 
 e51_rules: 1,200 complete, 29.2 card minutes.
+
+e52_listed: 1,200 complete, none cut, 34.1 card minutes. Rest of e50 running since 03:08.
