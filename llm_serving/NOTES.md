@@ -172,3 +172,5 @@ e54_gate15: all five groups complete (4,310). e57 running since 04:56, then e55,
 e57: 8 complete, 3,047 to 8,512 tokens with reasoning, 3.9 card minutes. DeepSeek start test 51160167 started at 04:58 on sdfhopper101.
 
 **e58_writer_predictions (12 prompts, 4 seeds, 48 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 24,553 tokens; in front of e56 (held until e58 has started). A small e59 may follow. DeepSeek start test: started 04:58, preempted 05:03 while loading (11 of 48 files; Engram tables were in main memory, no errors so far); requeued by itself.
+
+Correction: the DeepSeek test was NOT requeued. The cluster has PreemptMode=CANCEL, `--requeue` does nothing after a preemption. New `until_started.sh deepseek_start_test.sbatch` submits it again each time; time limit now 1 h. At the stop 19 of 48 files were loaded after 5 minutes.

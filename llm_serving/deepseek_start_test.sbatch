@@ -6,8 +6,7 @@
 #SBATCH --gres=gpu:h200:4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=400G
-#SBATCH --time=02:00:00
-#SBATCH --requeue
+#SBATCH --time=01:00:00
 #SBATCH --open-mode=append
 #SBATCH --job-name=deepseek-test
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
