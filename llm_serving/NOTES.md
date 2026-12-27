@@ -182,3 +182,5 @@ e58_writer_predictions: 48 complete. e56 goes on.
 **e59_writer_repairs (4 prompts, 4 seeds, 16 answers), 27 December 2026, Muse, preemptable:** `MAXTOK=32000`; took the card of the second e56 job (51210216, stopped 40 seconds after its start, nothing asked yet); a new one (51213952) waits. e56 watched with `FIRST=51210215,51213952`.
 
 e59_writer_repairs: 16 complete. e56 goes on.
+
+**e591_muse_wrote_15 (165 prompts, 10 seeds, 1,650 answers), 27 December 2026, Muse, preemptable:** judging file, limit 16,000, longest prompt 24,268 tokens, settings of e53; queued behind e56. sha256 starts with bd0d97a5ff17db0a (none was given). e592 of the same kind follows.
