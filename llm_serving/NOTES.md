@@ -228,3 +228,5 @@ e65_writer: 4 complete. Nothing of the paper is open.
 e66_muse_wrote_15_again: 1,870 complete. Then e67.
 
 **DeepSeek start test, third try (51211854, 27 December, 08:25 to 08:35):** all 48 files loaded (71.7 GiB per H200, about 6 minutes with the Engram tables), then the server stopped: FlashInfer compiles its sampling kernels on the spot and nvcc did not find `curand.h`; in nvhpc it is under `math_libs/13.1`. Fixed with `CPATH`, checked on a CPU node (`fi_compile_test.sbatch`, 2 minutes); compiled kernels are kept in `cache/flashinfer_h200`. Submitted again.
+
+e67_muse_wrote_19_again: 1,780 complete. Nothing of the paper is open.
