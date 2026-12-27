@@ -130,3 +130,5 @@ New order from the paper session (26 December, 22:50): e46 N.link first, then e4
 **e48_strict_control (313 prompts, 5 seeds, 1,565 answers), 26 December 2026, Muse, preemptable:** longest prompt 29,256 tokens, `CTX=147456`, parallel 64. Goes before everything else, then e40 C. The announced follow-up to e46 is cancelled. e46 N.link and e45 A.formal were almost complete at 23:22 and were left to finish.
 
 e46_link: 6,260 complete, 99.6 card minutes. Note: while a job runs, `farm.py left` does not count requests that are being answered; 0 open can still mean a few long answers in work.
+
+e45_formal, first part (A.formal): 3,130 complete, 68.1 card minutes. Running: e48, e40 C (one card each). Queued: e45 `ONLY='fix|A.formal,fix|A.formlong'`. Then e44 all, e45 all, rest of e42.
