@@ -17,9 +17,12 @@ for name, budget in (('2k', 2000), ('8k', 8000), ('16k', 16000)):      # after t
     MODELS['nemotron-3.5-lightning-30b-' + name] = dict(NEMOTRON, think=dict(thinking_token_budget=budget), budget_message=END, max_tokens=budget + 14000)
 MODELS['nemotron-3.5-lightning-30b-nobudget'] = dict(NEMOTRON, think={}, max_tokens=None)      # None: up to the end of the context window
 
+MODELS['deepseek-v4.1-flash'] = dict(repo='deepseek-ai/DeepSeek-V4.1-Flash-1214', revision='1589ebaad349c28fa53ee02584ff0b48c1728522', think=dict(chat_template_kwargs=dict(thinking=True)),
+                                     sampling=dict(top_p=1.0, top_k=None))      # the maker's values; benchmark asked for by Dimos, 27 December 2026
+
 
 def sampling(M):
-    S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens']))
+    S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens'])) | M.get('sampling', {})
     return {k: v for k, v in S.items() if v is not None}
 
 
@@ -91,7 +94,7 @@ async def main(name, key, n):
 def settings(M, dst, stamp, n, asked, wall, rule):
     json.dump(dict(model=M['repo'], revision=M['revision'], weights=os.environ.get('WEIGHTS', ''), server=os.environ.get('SERVER', ''), server_flags=os.environ.get('FLAGS', ''),
                    sampling=dict(sampling(M), seed=rule), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
-                   gpu=os.environ.get('GPU', ''), gpus=1, parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+                   gpu=os.environ.get('GPU', ''), gpus=1, **({'cards_per_server': int(os.environ['NGPU'])} if int(os.environ.get('NGPU') or 1) > 1 else {}), parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
                    asked_in_this_run=asked, seconds_of_this_run=round(wall, 1)), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
 
 

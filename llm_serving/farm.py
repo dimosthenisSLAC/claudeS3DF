@@ -123,8 +123,8 @@ if __name__ == '__main__':
         vary = ('start', 'end', 'asked_in_this_run', 'seconds_of_this_run', 'gpu')
         same = [{k: v for k, v in s.items() if k not in vary} for s in S]
         assert all(s == same[0] for s in same), 'the jobs did not all use the same settings'
-        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part',
-                   cards=cards, card_minutes=round(sum(c['minutes'] for c in cards), 1), first_question_to_last_answer_minutes=round((max(os.path.getmtime(f) for f in F) - t0) / 60, 1))
+        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part' if 'cards_per_server' not in same[0] else 'several cards per server (cards_per_server); gpus counts the servers that took part; card_minutes counts every card',
+                   cards=cards, card_minutes=round(sum(c['minutes'] for c in cards) * same[0].get('cards_per_server', 1), 1), first_question_to_last_answer_minutes=round((max(os.path.getmtime(f) for f in F) - t0) / 60, 1))
         json.dump(out, open(base + '.settings.json', 'w'), indent=1, ensure_ascii=False)
         skipped = sum(i not in A and open(f'{d}/claims/{i}').read() == 'skip' for i in ids if os.path.exists(f'{d}/claims/{i}'))
         print(json.dumps(dict(asked=len(ids), answered=len(have), skipped=skipped, missing=len(ids) - len(have) - skipped, finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))
