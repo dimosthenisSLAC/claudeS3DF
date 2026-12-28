@@ -253,3 +253,5 @@ Polaris, 28 December, 14:00 (S3DF time): installation done (8099329, 2 minutes):
 
 **e68_writer_contrasts (3 prompts, 4 seeds, 12 answers), 28 December 2026, Muse, preemptable:** first file of the final test. `MAXTOK=32000`, longest prompt 38,580 tokens. sha256 starts with ef93727c8cb59514, as announced.
 e68_writer_contrasts: 12 complete, 0 cut, 0 empty (73f5afa2), 4.2 card minutes. Nothing of the paper is open.
+
+**e69_writer (8 prompts, 4 seeds, 32 answers), 28 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 39,439 tokens. sha256 starts with d61e76d11084a599, as announced. One more file of this kind follows.
