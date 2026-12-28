@@ -12,7 +12,7 @@
 #SBATCH --job-name=deepseek-ada
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
 # Does DeepSeek-V4.1-Flash-1214 also start on eight L40S of one ada node (LCLS may use only one H200 node at a time) and answer? Made-up questions only, nothing from the paper.
-# Options: as on the H200, but tensor parallel 8 (Engram tables in main memory); text only.
+# Options: as on the H200, but tensor parallel 2 in 4 stages; tensor parallel 8 pads the experts by a third and does not fit (Engram tables in main memory); text only.
 set -u; SRV=; B=/sdf/group/ssrl/dsokaras/llm; M=/sdf/data/ssrl/chemcat/dsokaras/models/DeepSeek-V4.1-Flash-1214
 [ -e $M/CHECKED ] || { echo "model not complete"; exit 1; }
 T=$(mktemp -d "${TMPDIR:-/tmp}/llm.XXXXXX"); trap '[ -n "$SRV" ] && { kill $SRV; wait $SRV; } 2>/dev/null; rm -rf "$T"' EXIT
@@ -26,7 +26,7 @@ DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cu
 export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))')
 PORT=$(python -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 L=$B/logs/server-$SLURM_JOB_ID.log
-vllm serve "$M" --served-model-name deepseek --host 127.0.0.1 --port $PORT --tensor-parallel-size 8 --tokenizer-mode deepseek_v41 --reasoning-parser deepseek_v41 \
+vllm serve "$M" --served-model-name deepseek --host 127.0.0.1 --port $PORT --tensor-parallel-size 2 --pipeline-parallel-size 4 --tokenizer-mode deepseek_v41 --reasoning-parser deepseek_v41 \
   --engram-config '{"cpu_offload":true}' --language-model-only --max-model-len ${CTX:-163840} --max-num-seqs 64 --gpu-memory-utilization 0.92 --enable-prefix-caching > $L 2>&1 &
 SRV=$!
 for i in $(seq 900); do
