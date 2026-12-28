@@ -23,6 +23,7 @@ hostname; date; nvidia-smi --query-gpu=name,driver_version,memory.used,memory.to
 DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1)
 [ "$DRV" -ge 580 ] || { echo "driver $DRV is too old"; exit 1; }
 [ "$DRV" -ge 595 ] || export LD_LIBRARY_PATH=$B/compat/cuda-compat
+export PYTHONPATH=$HOME/claudeS3DF/llm_serving/no_cutedsl      # Triton kernels instead of CuteDSL, which needs sm_90
 export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))')
 PORT=$(python -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 L=$B/logs/server-$SLURM_JOB_ID.log
