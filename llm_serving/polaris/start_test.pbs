@@ -1,0 +1,52 @@
+#!/bin/bash
+#PBS -A ModCon
+#PBS -q debug-scaling
+#PBS -l select=4:system=polaris
+#PBS -l place=scatter
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:eagle
+#PBS -N deepseek-test
+#PBS -j oe
+#PBS -o /eagle/ModCon/dsokaras/deepseek/logs/
+# Does DeepSeek-V4.1-Flash-1214 start on 16 A100 over four nodes, answer correctly, and how fast? Made-up questions only.
+# vLLM's A100 path allows stage cuts only at layers 2, 8, 14 and 20 (no shared caches across a cut). First: 2 stages of 20 layers, each over 8 cards on two nodes. If that does not start: 4 stages (8, 6, 6, 20 layers), 4 cards each; the last one is tight.
+set -u; umask 077; export D=/eagle/ModCon/dsokaras/deepseek; M=$D/models/DeepSeek-V4.1-Flash-1214; J=${PBS_JOBID%%.*}
+[ -e $M/CHECKED ] || { echo "model not complete"; exit 1; }
+export PATH=$D/env/bin:$PATH; unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+NN=$(sort -u $PBS_NODEFILE | wc -l); HEAD=$(ip -4 -o addr show hsn0 | awk '{print $4}' | cut -d/ -f1 | head -1); S=$D/logs/settings-$J.sh; trap 'rm -f $S' EXIT
+export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))'); NODETMP=/local/scratch; [ -w $NODETMP ] || NODETMP=/tmp
+free_port() { python -c 'import socket; s=socket.socket(); s.bind(("",0)); print(s.getsockname()[1])'; }
+try() {      # name, tensor parallel, stages, layers per stage, share of the card memory, questions at once
+  PORT=$(free_port); L=$D/logs/server-$J-$1.log; echo "== $1"; date
+  { for v in D M NN HEAD PORT NODETMP VLLM_API_KEY; do printf 'export %s=%q\n' $v "${!v}"; done
+    echo "export CUDA_HOME=/soft/compilers/cudatoolkit/cuda-13.0.3 MPORT=$(free_port) TP=$2 PP=$3 PART=$4 MEM=$5 PAR=$6"; } > $S
+  mpiexec -n $NN --ppn 1 --cpu-bind none bash $D/jobs/node.sh $S > $L 2>&1 & X=$!
+  while kill -0 $X 2>/dev/null; do curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null && { echo ready; date; return 0; }; sleep 10; done
+  echo "SERVER DIED"; date; grep -E 'Error|error|not supported' $L | cut -c1-400 | awk '!s[$0]++' | tail -30; return 1
+}
+try tp8pp2 8 2 20,20 0.90 64 || try tp4pp4 4 4 8,6,6,20 0.96 32 || exit 1
+grep -E 'Model loading took|Available KV|KV cache size|Maximum concurrency|preempt' $L | cut -c1-230 | sort -u | head -30
+URL=http://127.0.0.1:$PORT python - <<'P'
+import concurrent.futures as c, json, os, time, urllib.request
+def ask(q, n, **k):
+    b = json.dumps(dict(model='deepseek-v4.1-flash', messages=[dict(role='user', content=q)], max_tokens=n, temperature=1.0, top_p=1.0, seed=1000, **k)).encode()
+    r = urllib.request.Request(os.environ['URL'] + '/v1/chat/completions', b, {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']})
+    t = time.time(); d = json.load(urllib.request.urlopen(r, timeout=1200)); m = d['choices'][0]['message']
+    return m.get('content'), len(m.get('reasoning') or ''), d['choices'][0]['finish_reason'], d['usage']['prompt_tokens'], d['usage']['completion_tokens'], round(time.time() - t, 1)
+off, on = dict(chat_template_kwargs=dict(thinking=False)), dict(chat_template_kwargs=dict(thinking=True))
+print('answer, length of the reasoning, finish, tokens in, tokens out, seconds', flush=True)
+print('right is 391', ask('What is 17 times 23? Answer with the number only.', 50, **off), flush=True)
+print('right is 391', ask('What is 17 times 23? Answer with the number only.', 4000, **on), flush=True)
+print('right is 2 h 15 min', ask('A train leaves at 14:35 and arrives at 17:10 after a stop of 20 minutes. How long was it moving? One line.', 8000, **on), flush=True)
+for n, box in ((900, 432), (9000, 4321)):
+    text = ' '.join(f'Box {i} holds {(i * 7919) % 1000} screws.' for i in range(n))
+    print('long prompt, right is', (box * 7919) % 1000, ask(text + f'\n\nHow many screws does box {box} hold? Answer with the number only.', 4000, **on), flush=True)
+with c.ThreadPoolExecutor(32) as p:
+    R = list(p.map(lambda i: ask(f'What is {i + 113} times {2 * i + 37}? Answer with the number only.', 6000, **on), range(64)))
+print('sums right', sum((r[0] or '').replace(',', '').strip(' .*') == str((i + 113) * (2 * i + 37)) for i, r in enumerate(R)), 'of 64', flush=True)
+for n in (1, 16, 64):
+    t = time.time()
+    with c.ThreadPoolExecutor(n) as p: R = list(p.map(lambda i: ask(f'Write a short text about the number {i}.', 500, **off), range(n)))
+    print(n, 'at once:', round(sum(r[4] for r in R) / (time.time() - t)), 'tokens/s', flush=True)
+P
+date; kill $X; wait $X 2>/dev/null
