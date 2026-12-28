@@ -16,15 +16,15 @@ export PATH=$D/env/bin:$PATH; unset http_proxy https_proxy HTTP_PROXY HTTPS_PROX
 NN=$(sort -u $PBS_NODEFILE | wc -l); HEAD=$(ip -4 -o addr show hsn0 | awk '{print $4}' | cut -d/ -f1 | head -1); S=$D/logs/settings-$J.sh; trap 'rm -f $S' EXIT
 export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))'); NODETMP=/local/scratch; [ -w $NODETMP ] || NODETMP=/tmp
 free_port() { python -c 'import socket; s=socket.socket(); s.bind(("",0)); print(s.getsockname()[1])'; }
-try() {      # name, tensor parallel, stages, layers per stage, share of the card memory, questions at once
+try() {      # name, tensor parallel, stages, layers per stage, share of the card memory, questions at once, seconds to wait
   PORT=$(free_port); L=$D/logs/server-$J-$1.log; echo "== $1"; date
   { for v in D M NN HEAD PORT NODETMP VLLM_API_KEY; do printf 'export %s=%q\n' $v "${!v}"; done
     echo "export CUDA_HOME=/soft/compilers/cudatoolkit/cuda-13.0.3 MPORT=$(free_port) TP=$2 PP=$3 PART=$4 MEM=$5 PAR=$6"; } > $S
   mpiexec -n $NN --ppn 1 --cpu-bind none bash $D/jobs/node.sh $S > $L 2>&1 & X=$!
-  while kill -0 $X 2>/dev/null; do curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null && { echo ready; date; return 0; }; sleep 10; done
-  echo "SERVER DIED"; date; grep -E 'Error|error|not supported' $L | cut -c1-400 | awk '!s[$0]++' | tail -30; return 1
+  local END=$((SECONDS + $7)); while kill -0 $X 2>/dev/null && [ $SECONDS -lt $END ]; do curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null && { echo ready; date; return 0; }; sleep 10; done
+  kill -0 $X 2>/dev/null && { echo "NOT READY after $7 s"; tail -n 15 $L | cut -c1-300; kill $X; } || echo "SERVER DIED"; wait $X 2>/dev/null; date; grep -E 'Error|error|not supported' $L | cut -c1-400 | awk '!s[$0]++' | tail -30; return 1
 }
-try tp8pp2 8 2 20,20 0.90 64 || try tp4pp4 4 4 8,6,6,20 0.96 32 || exit 1
+try tp8pp2 8 2 20,20 0.90 64 1500 || try tp4pp4 4 4 8,6,6,20 0.96 32 1400 || exit 1
 grep -E 'Model loading took|Available KV|KV cache size|Maximum concurrency|preempt' $L | cut -c1-230 | sort -u | head -30
 URL=http://127.0.0.1:$PORT python - <<'P'
 import concurrent.futures as c, json, os, time, urllib.request
