@@ -252,3 +252,4 @@ Polaris, state at the first report: installation 8099329 (debug-scaling) and dow
 Polaris, 28 December, 14:00 (S3DF time): installation done (8099329, 2 minutes): the same versions as here, torch 2.14.0+cu130, 4 x A100-SXM4-40GB per node, driver 580.65.06, CUDA works. So jobs of the overdrawn project do run, in debug (waited 32 minutes) and debug-scaling. Download 8099330 waits in preemptable (325 queued); a download-only job in debug (1 h, goes on where it stopped) comes first. Start test 8099404 is queued behind the download. Network: plain sockets first; the aws-ofi-nccl builds in /soft looked at do not fit CUDA 13.
 
 **e68_writer_contrasts (3 prompts, 4 seeds, 12 answers), 28 December 2026, Muse, preemptable:** first file of the final test. `MAXTOK=32000`, longest prompt 38,580 tokens. sha256 starts with ef93727c8cb59514, as announced.
+e68_writer_contrasts: 12 complete, 0 cut, 0 empty (73f5afa2), 4.2 card minutes. Nothing of the paper is open.
