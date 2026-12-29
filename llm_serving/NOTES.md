@@ -318,3 +318,4 @@ Polaris, 29 December, 17:50 UTC: 8100786 still queued; the jobs running in preem
 **Decision of the paper session, 29 December, 09:51 (their commit ef40b21), before any DeepSeek answer was pushed: the H200 run counts for all DeepSeek files**, e76 with five seeds included (from the start on H200); Polaris is only the check between machines. All H200 files are pushed as `<file>__deepseek-v4.1-flash-h200`, only when complete; cut and empty answers stay in. e76 runs on the same server once e56 is complete (`beside_deepseek.sh`).
 
 **e79_words (72 prompts, 5 seeds from 7900, 360 answers), 29 December 2026, Muse, preemptable:** settings of e78 (limit 16,000), longest prompt 14,977 tokens; sha256 starts with eb13cc5a73e468f1 (none was given). DeepSeek job 51481183 preempted at 09:54, submitted again by the script.
+e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut, 0 empty, 0 without reasoning, 360 with prompt hash
