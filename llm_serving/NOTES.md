@@ -262,3 +262,5 @@ e69_writer: 32 complete, 0 cut, 0 empty (aa9c9f9d), 5.8 card minutes. Nothing of
 
 **e70_writer (13 prompts, 4 seeds, 52 answers), 28 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 39,580 tokens. sha256 starts with ae4f3f132aa0c1a4, as announced.
 Polaris, 16:00: model complete, 85 of 85 checksums right (114 MiB/s from Hugging Face); start test 8099494 waits for four free nodes.
+e70_writer: 52 complete, 0 cut, 0 empty (af1acb2a), 5.6 card minutes. Nothing of the paper is open.
+Polaris: the session there added a two-node test (8099647, debug: tensor parallel 4 x 2 stages, then 8 x 1; 0.96 of the memory) beside the four-node test 8099494, and installs flashinfer-cubin and flashinfer-jit-cache 0.7.7+cu130. Dimos asked it to do everything possible now; it watches the jobs itself.
