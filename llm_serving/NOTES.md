@@ -277,3 +277,6 @@ e72_writer: 4 complete, 0 cut, 0 empty (7101de51), 1.3 card minutes. Nothing of 
 **e73_bysample (1,030 prompts, 10 seeds, 10,300 answers), 28 December 2026, Muse, preemptable:** settings of e55 (limit 16,000, `XZ=1 CTX=147456`, parallel 64), longest prompt 31,491 tokens, two jobs. sha256 starts with b7c5378e3d93b1cc, as announced. Two stages: `SEEDS=5` for all prompts, push, then the other five seeds (seed by seed would lose the prefix cache).
 
 **e74_aside (4 prompts, 4 seeds, 16 answers), 28 December 2026, Muse, preemptable:** settings of e73 (limit 16,000), longest prompt 861 tokens, beside e73 on a third card (the limit of 2 cards is for normal priority only). sha256 starts with 9a6dafb48dc722bf (none was given).
+e74: the limit of 2 L40S cards for `ssrl:isaac` counts preemptable jobs too (`AssocGrpGRES`); the entry above is wrong there. Job 51425825 cancelled; the 16 questions go to the running server of e73 job 51425692 with `ask_beside.sh` (first try stopped by my own time limit of 110 s, no answer lost).
+e73: about 1,200 answers per card-hour at the start (1,300 tokens per answer instead of 1,000 for e55), so about 4 hours in all on two cards.
+Polaris, 17:05: both start tests still wait (all nodes busy); the session there estimates about 17:45 for the two-node test.

@@ -1,0 +1,7 @@
+#!/bin/bash
+# ask_beside.sh <running job id> <request name> [parallel]: a small file goes to the Muse server of a job of ours that runs already (no extra card, nothing stopped).
+# Takes URL, key and settings from the environment of that job's ask.py; same model, flags and limits. The key is never printed. Then: XZ=1 ./push.sh <request name>
+srun --jobid=$1 --overlap --ntasks=1 --cpus-per-task=1 --gres=none --mem=0 bash -c '
+A=$(for p in $(pgrep -u $USER -f "ask.py .* muse-glimmer-1.5-medium"); do tr "\0" "\n" < /proc/$p/environ 2>/dev/null | grep -qx "SLURM_JOB_ID=$1" && { echo $p; break; }; done); [ -n "$A" ] || { echo "no ask.py in job $1"; exit 1; }
+while IFS= read -r -d "" v; do case $v in URL=*|VLLM_API_KEY=*|NGPU=*|FLAGS=*|WEIGHTS=*|GPU=*|SERVER=*|PATH=*|MAXTOK=*) export "$v";; esac; done < /proc/$A/environ
+cd '"$PWD"' && unset SEEDS ONLY ASK_FIRST; python ask.py $2 muse-glimmer-1.5-medium $3' _ $1 $2 ${3:-16}
