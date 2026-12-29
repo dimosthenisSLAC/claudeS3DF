@@ -313,3 +313,4 @@ e75_aside: 9,080 complete (714bae6f). No Muse request is open.
 H200 on S3DF, 29 December: `/sdf/data` reads again; job 51476762 took e55 to 1,607 of 2,910, preempted 07:19 after 64 minutes; 51481183 waits.
 
 **e78_phrase (908 prompts, 10 seeds from 7800, 9,080 answers), 29 December 2026, Muse, preemptable:** pushed by the paper session at 02:40 without a message, seen at 07:30; same form as e75, so settings and two stages of e75. Longest prompt 31,352 tokens, sha256 starts with c4eba7e90299fa00 (none was given). From now on a small loop tells this session of new request files.
+e78_phrase: complete (d1859876 S3DF: e78_phrase, muse-glimmer-1.5-medium: 9080 answers, 0 cut, 0 empty, 0 without reasoning, 9080 with prompt hash).
