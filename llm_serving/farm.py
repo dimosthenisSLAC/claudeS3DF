@@ -6,8 +6,8 @@
     python farm.py merge <NAME> <KEY> [level]     checks and writes answers/NAME__KEY[__level].jsonl into the exchange repository"""
 import collections, datetime, glob, json, lzma, os, subprocess, sys, time
 
-RUNS = '/sdf/group/ssrl/dsokaras/llm/runs'
-X = os.path.expanduser('~/workstation_exchange/s3df')
+RUNS = os.environ.get('LLM_RUNS') or '/sdf/group/ssrl/dsokaras/llm/runs'
+X = os.environ.get('LLM_X') or os.path.expanduser('~/workstation_exchange/s3df')      # folder with requests/ and answers/; both are set on Polaris
 FINISHED = ('stop', 'length')
 LEVELS = ('outcome', 'free', 'verdict')                          # the order in which they are needed
 
@@ -77,7 +77,7 @@ if __name__ == '__main__':
         C = claimed(d)
         print(sum(r['id'] not in A and r['id'] not in C for r in R))
     if what == 'release':
-        alive = set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
+        alive = set() if os.environ.get('ONE_JOB') else set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
         n = 0
         for i in claimed(d) - set(A):
             if open(f'{d}/claims/{i}').read() not in alive | {'skip', 'hold'}:
