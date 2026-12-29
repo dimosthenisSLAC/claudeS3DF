@@ -285,3 +285,8 @@ e74_aside: 16 complete, 0 cut, 0 empty (48583a3f), on the server of an e73 job, 
 **e75_aside (908 prompts, 10 seeds, 9,080 answers), 28 December 2026, Muse, preemptable:** settings of e73 (limit 16,000), longest prompt 31,524 tokens. sha256 starts with 3514daa8a9a5d675, as announced. Starts by itself when e73 is complete, in the same two stages. The long run (about 30,000 answers) comes after the paper session has read both, not before 29 December.
 
 **e76_exact (219 prompts, 10 seeds, 2,190 answers), 28 December 2026, Muse, preemptable:** settings of e73, longest prompt 23,326 tokens. sha256 starts with 394bc1d798024b8e, as announced. Submitted at 18:10 while the first stage of e73 runs; it waits for our two cards (`AssocGrpGRES`) and so comes before the second stage of e73. e73 at 18:09: 3,340 of 5,150, now about 1,450 answers per card-hour.
+
+**Polaris, first start tests (28 December, 17:15 to 18:01 our time):** no server yet, but clear causes.
+- Four nodes, tensor parallel 8 x 2 stages, vLLM's own kernels: stopped by my limit of 1,500 s at 47 of 48 files; 20.89 GiB per card in stage 1, Engram in main memory. Fits. Loading 0.3 GB/s (each file on one Lustre target).
+- Tensor parallel 4 x 4 and 4 x 2, Humming: "No compatible Humming input schema", MXFP8 inputs of the experts do not exist on SM80. Fix: `--quantization-config '{"moe":{"activation":null}}'` (BF16 inputs; MXFP8 is only vLLM's default, read in the same build here). Difference to the H200 run.
+- Again in the queue: 8100015 (four nodes), 8100016 (two nodes), first try up to 2,700 s, files read ahead with 16 readers per node (`prewarm.sh`).
