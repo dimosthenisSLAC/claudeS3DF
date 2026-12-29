@@ -295,3 +295,4 @@ Polaris: `--moe-backend marlin` is set by name for tensor parallel 8 x 2; the tw
 e76_exact: 2,190 complete, 0 cut, 0 empty (e7cc7c23). e73 first stage: 5,150, 0 cut, 0 empty (db0466e2); second stage runs since 19:15.
 
 **e77_clear (1,030 prompts, 10 seeds from 7200, 10,300 answers), 28 December 2026, Muse, preemptable:** settings of e73, longest prompt 31,476 tokens. sha256 starts with 5fc1114cf8fc5ce0, as announced. Order now: rest of e73, e77, e75, one after the other by itself, each in two stages.
+Polaris, 20:03: two nodes are ruled out (8100016, tensor parallel 4 x 2, Humming with BF16 inputs: out of memory in stage 1 while the weights are repacked, 36.6 GiB in use). Files read ahead in 33 to 92 s, but loading still 907 s, so the disk is not the only limit. Both restriped files right (`RESTRIPED_OK`). 8100015 (four nodes, 8 x 2, first Marlin, then Humming with BF16 inputs) still waits.
