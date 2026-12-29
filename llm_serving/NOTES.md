@@ -268,3 +268,4 @@ Polaris: the session there added a two-node test (8099647, debug: tensor paralle
 **Benchmark job for Polaris (`polaris/bench.pbs`, with `ask.py` and `farm.py`):** one server, files one after the other, restart without asking twice, stop rule for cut answers. Tested here only with a stand-in server. The request files are not public (this repository is), so Dimos copies them with scp to `/eagle/ModCon/dsokaras/deepseek/exchange/requests/`.
 
 **e71_writer (8 prompts, 4 seeds, 32 answers), 28 December 2026, Muse, preemptable:** `MAXTOK=32000`, longest prompt 40,986 tokens. sha256 starts with d2ee3ddc4b38c92b, as announced.
+Polaris, 28 December: e55 and e56 are in `exchange/requests`, checksums right. Copied over an ssh connection that Dimos opened on sdfiana005 (control socket, at most 24 h); used only for question files there and answers back.
