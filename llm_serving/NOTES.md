@@ -273,3 +273,5 @@ e71_writer: 32 complete, 0 cut, 0 empty (ae1fe38f), 2.5 card minutes. Nothing of
 
 **e72_writer (1 prompt, 4 seeds, 4 answers), 28 December 2026, Muse, preemptable:** `MAXTOK=32000`, prompt 40,861 tokens. sha256 starts with 8276f2a8c34144d5, as announced.
 e72_writer: 4 complete, 0 cut, 0 empty (7101de51), 1.3 card minutes. Nothing of the paper is open.
+
+**e73_bysample (1,030 prompts, 10 seeds, 10,300 answers), 28 December 2026, Muse, preemptable:** settings of e55 (limit 16,000, `XZ=1 CTX=147456`, parallel 64), longest prompt 31,491 tokens, two jobs. sha256 starts with b7c5378e3d93b1cc, as announced. Two stages: `SEEDS=5` for all prompts, push, then the other five seeds (seed by seed would lose the prefix cache).
