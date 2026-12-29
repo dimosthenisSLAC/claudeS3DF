@@ -280,3 +280,4 @@ e72_writer: 4 complete, 0 cut, 0 empty (7101de51), 1.3 card minutes. Nothing of 
 e74: the limit of 2 L40S cards for `ssrl:isaac` counts preemptable jobs too (`AssocGrpGRES`); the entry above is wrong there. Job 51425825 cancelled; the 16 questions go to the running server of e73 job 51425692 with `ask_beside.sh` (first try stopped by my own time limit of 110 s, no answer lost).
 e73: about 1,200 answers per card-hour at the start (1,300 tokens per answer instead of 1,000 for e55), so about 4 hours in all on two cards.
 Polaris, 17:05: both start tests still wait (all nodes busy); the session there estimates about 17:45 for the two-node test.
+e74_aside: 16 complete, 0 cut, 0 empty (48583a3f), on the server of an e73 job, settings equal to e55; its 3.9 card minutes are shared with e73.
