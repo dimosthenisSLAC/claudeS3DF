@@ -6,6 +6,7 @@
 #SBATCH --open-mode=append
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
 # Round 2 of the comparison (COMPARISON_RECORD.md in the exchange repository). Sent by r2.sh, which sets the cards, CPUs, memory and time.
+# EXTRA="<file>:<key>:<number of seeds> ..." (environment): these come before all others
 # serve_r2.sbatch <muse|deepseek> "<key of ask.py> ..." "<request file> ..."      same window (163,840) and 128 requests at once for both models; made-up questions first, then the files
 WHICH=$1; KEYS=$2; FILES=$3; HERE=$HOME/claudeS3DF/llm_serving; B=/sdf/group/ssrl/dsokaras/llm; set -u; SRV=
 T=$(mktemp -d "${TMPDIR:-/tmp}/llm.XXXXXX"); trap '[ -n "$SRV" ] && { kill $SRV; wait $SRV; } 2>/dev/null; rm -rf "$T"' EXIT
@@ -28,4 +29,5 @@ for i in $(seq 900); do curl -sf -m 3 $URL/health > /dev/null && break; kill -0 
 curl -sf -m 3 $URL/health > /dev/null || { echo NOT READY; exit 1; }
 echo ready; date; cd $HERE; grep -aE 'Backends selected|KV cache size| linear +\|| moe +\||unquantized' $L | sed 's/^([^)]*) *//' | cut -c1-240 | sort -u | head -12
 python probe_r2.py $NAME $KEYS
+for x in ${EXTRA:-}; do IFS=: read N K S <<< "$x"; echo "== $N $K, first $S seeds"; date; SEEDS=$S python ask.py $N $K 128; done
 for K in $KEYS; do for N in $FILES; do echo "== $N $K"; date; python ask.py $N $K 128; done; done; date
