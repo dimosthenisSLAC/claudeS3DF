@@ -8,7 +8,7 @@ def post(p, b):
 Q = [('What is 17 x 23? Answer with the number only.', '391'), ('A train leaves at 9:40 and arrives at 11:55. How long is the trip? Answer like 1 h 05 min.', '2 h 15 min'),
      ('How many positive integers below 1000 are divisible by 7 but not by 5? Answer with the number only.', '114'), ('Three boxes are labelled Apples, Oranges, Mixed; every label is wrong. You draw an apple from the box labelled Mixed. What is in the box labelled Oranges? One word.', 'mixed'),
      ('What is the sum of all primes below 60? Answer with the number only.', '440'), ('In how many ways can 8 people sit at a round table if two of them must not sit side by side? Answer with the number only.', '3600')]
-for key in sys.argv[2:]:
+for key in sys.argv[2:] if __name__ == '__main__' else []:      # probe_qwen.py takes the questions from here
     M = ask.MODELS[key]; base = dict(model=M['served'], **M['think'])
     try:
         d = post('/tokenize', dict(base, messages=[dict(role='user', content='Hello')])); print(key, '| start of the prompt:', repr(post('/detokenize', dict(model=M['served'], tokens=d['tokens']))['prompt'])[:330], flush=True)
