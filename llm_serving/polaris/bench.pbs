@@ -9,7 +9,8 @@
 #PBS -o /eagle/ModCon/dsokaras/deepseek/logs/
 # qsub -l select=<nodes>:system=polaris -l walltime=06:00:00 -v "LAYOUT=<tensor parallel> <stages> <layers per stage, like 20-20> <memory> <at once>,FILES=<file> <file>" bench.pbs      (PBS cuts -v at commas)
 # One server answers the files one after the other. Only ONE such job at a time. Goes on where the last job stopped; answered questions are never asked again.
-set -u; umask 077; export D=/eagle/ModCon/dsokaras/deepseek KEY=deepseek-v4.1-flash; M=$D/models/DeepSeek-V4.1-Flash-1214; J=${PBS_JOBID%%.*}
+# node_bench.sh: frozen copy of node.sh with the layout that passed the start test; it must not change during a file (its hash stands in the settings, merge compares them).
+echo "layout: $LAYOUT | files: $FILES"; set -u; umask 077; export D=/eagle/ModCon/dsokaras/deepseek KEY=deepseek-v4.1-flash; M=$D/models/DeepSeek-V4.1-Flash-1214; J=${PBS_JOBID%%.*}
 [ -e $M/CHECKED ] || { echo "model not complete"; exit 1; }
 export PATH=$D/env/bin:$PATH LLM_RUNS=$D/runs LLM_X=$D/exchange ONE_JOB=1 SLURM_JOB_ID=$J-$(date +%m%dT%H%M%S); unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
 exec 9> $D/bench.lock; flock -n 9 || { echo "another benchmark job is running"; exit 1; }
@@ -20,12 +21,12 @@ export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))');
 free_port() { python -c 'import socket; s=socket.socket(); s.bind(("",0)); print(s.getsockname()[1])'; }
 PORT=$(free_port); MPORT=$(free_port); CUDA_HOME=/soft/compilers/cudatoolkit/cuda-13.0.3; L=$D/logs/server-$SLURM_JOB_ID.log; date
 for v in D M NN HEAD PORT NODETMP VLLM_API_KEY CUDA_HOME MPORT TP PP PART MEM PAR; do printf 'export %s=%q\n' $v "${!v}"; done > $S
-mpiexec -n $NN --ppn 1 --cpu-bind none bash $D/jobs/node.sh $S > $L 2>&1 9>&- & X=$!
+mpiexec -n $NN --ppn 1 --cpu-bind none bash $D/jobs/node_bench.sh $S > $L 2>&1 9>&- & X=$!
 for i in $(seq 300); do curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null && break; kill -0 $X 2>/dev/null || { echo "SERVER DIED"; grep -E 'Error|error' $L | cut -c1-300 | tail -20; exit 1; }; sleep 10; done
 curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null || { echo "NOT READY"; exit 1; }
 echo ready; date; grep -E 'Backends selected|backend|MoE|Experts|KV cache size' $L | cut -c1-240 | sort -u | head -30
 export URL=http://127.0.0.1:$PORT NGPU=$((NN * 4)) WEIGHTS="maker's published checkpoint, unchanged" GPU="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)"
-export SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')" FLAGS="Polaris (ALCF), $NN nodes; tensor parallel $TP, $PP stages ($PART layers), memory $MEM, $PAR at once; node.sh $(sha256sum $D/jobs/node.sh | cut -c1-16)"
+export SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')" FLAGS="Polaris (ALCF), $NN nodes; tensor parallel $TP, $PP stages ($PART layers), memory $MEM, $PAR at once; node_bench.sh $(sha256sum $D/jobs/node_bench.sh | cut -c1-16)"
 for N in $FILES; do
   echo "== $N"; date; python $D/jobs/farm.py release $N $KEY
   python $D/jobs/ask.py $N $KEY $PAR & A=$!
