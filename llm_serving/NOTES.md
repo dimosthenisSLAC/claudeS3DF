@@ -332,3 +332,5 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 **DeepSeek holds e80_fair** (main session, until it writes again): all 6,400 ids blocked with `farm.py skip`; `release` does not free them. To run it after all: delete the claim files with the content `skip` in `runs/e80_fair__deepseek-v4.1-flash-high-r2/claims/`.
 
 **e80_fair, Muse medium, finished 29 December, 15:26:** 12,800 of 12,800, 0 cut, 0 empty, all hashes right, median 1,585 tokens, longest 7,430, 319.1 card minutes on two L40S. Pushed (bd28b6db).
+
+**Hold of e80_fair for DeepSeek lifted by the main session, 29 December, about 15:30:** runs as it is, level high, five seeds, after e55 at maximum. The `skip` markers are removed.
