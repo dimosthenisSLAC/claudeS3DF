@@ -283,3 +283,5 @@ Polaris, 17:05: both start tests still wait (all nodes busy); the session there 
 e74_aside: 16 complete, 0 cut, 0 empty (48583a3f), on the server of an e73 job, settings equal to e55; its 3.9 card minutes are shared with e73.
 
 **e75_aside (908 prompts, 10 seeds, 9,080 answers), 28 December 2026, Muse, preemptable:** settings of e73 (limit 16,000), longest prompt 31,524 tokens. sha256 starts with 3514daa8a9a5d675, as announced. Starts by itself when e73 is complete, in the same two stages. The long run (about 30,000 answers) comes after the paper session has read both, not before 29 December.
+
+**e76_exact (219 prompts, 10 seeds, 2,190 answers), 28 December 2026, Muse, preemptable:** settings of e73, longest prompt 23,326 tokens. sha256 starts with 394bc1d798024b8e, as announced. Submitted at 18:10 while the first stage of e73 runs; it waits for our two cards (`AssocGrpGRES`) and so comes before the second stage of e73. e73 at 18:09: 3,340 of 5,150, now about 1,450 answers per card-hour.
