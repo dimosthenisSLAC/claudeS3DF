@@ -299,3 +299,4 @@ Polaris, 20:03: two nodes are ruled out (8100016, tensor parallel 4 x 2, Humming
 
 **w1_breadth, w2_breadth, ... (23 to about 60 prompts, 4 seeds each), night of 28 December 2026, Muse:** settings of e70 (`MAXTOK=32000`). `watch_small.sh 13` looks every two minutes for a new file, sends it to our servers that run already (`ask_beside.sh`) and pushes it; ends in the morning (about 09:00) or when something fails. Card minutes of these files are shared with the big file on the same server.
 w1_breadth: 92 complete, 0 cut, 0 empty (4c7419b9), 12 minutes on the two e73 servers. **w2_breadth withdrawn by the paper session** while it ran: stopped, 18 of 140 answers exist only in our runs folder, not pushed and not to be used. No more w files for now, `watch_small.sh` stopped. Order: e73, e77, e75.
+e73_bysample: 10,300 complete (44994802). e77 follows by itself.
