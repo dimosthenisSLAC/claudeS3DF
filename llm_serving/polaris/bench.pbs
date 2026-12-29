@@ -8,13 +8,14 @@
 #PBS -j oe
 #PBS -o /eagle/ModCon/dsokaras/deepseek/logs/
 # qsub -l select=<nodes>:system=polaris -l walltime=06:00:00 -v "LAYOUT=<tensor parallel> <stages> <layers per stage, like 20-20> <memory> <at once>,FILES=<file> <file>" bench.pbs      (PBS cuts -v at commas)
+# <file>:5 in FILES asks only the first five seeds of each line. LOCKWAIT=3600: wait so long for another benchmark job to end instead of giving up.
 # One server answers the files one after the other. Only ONE such job at a time. Goes on where the last job stopped; answered questions are never asked again.
 # node_bench.sh: frozen copy of node.sh with the layout that passed the start test; it must not change during a file (its hash stands in the settings, merge compares them).
 echo "layout: $LAYOUT | files: $FILES"; set -u; umask 077; export D=/eagle/ModCon/dsokaras/deepseek KEY=deepseek-v4.1-flash; M=$D/models/DeepSeek-V4.1-Flash-1214; J=${PBS_JOBID%%.*}
 [ -e $M/CHECKED ] || { echo "model not complete"; exit 1; }
 export PATH=$D/env/bin:$PATH LLM_RUNS=$D/runs LLM_X=$D/exchange ONE_JOB=1 SLURM_JOB_ID=$J-$(date +%m%dT%H%M%S); unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
-exec 9> $D/bench.lock; flock -n 9 || { echo "another benchmark job is running"; exit 1; }
-for f in $FILES; do [ -e $LLM_X/requests/$f.jsonl.xz ] || { echo "no request file $f"; exit 1; }; done
+exec 9> $D/bench.lock; flock -w ${LOCKWAIT:-1} 9 || { echo "another benchmark job is running"; exit 1; }
+for f in $FILES; do f=${f%%:*}; [ -e $LLM_X/requests/$f.jsonl.xz ] || { echo "no request file $f"; exit 1; }; done
 read TP PP PART MEM PAR <<< "$LAYOUT"; PART=${PART//-/,}; NN=$(sort -u $PBS_NODEFILE | wc -l); HEAD=$(ip -4 -o addr show hsn0 | awk '{print $4}' | cut -d/ -f1 | head -1); S=$D/logs/settings-$SLURM_JOB_ID.sh; X=
 trap 'rm -f $S; [ -n "$X" ] && kill $X 2>/dev/null' EXIT
 export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))'); NODETMP=/local/scratch; [ -w $NODETMP ] || NODETMP=/tmp
@@ -26,8 +27,9 @@ for i in $(seq 300); do curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null 
 curl -sf -m 3 http://127.0.0.1:$PORT/health > /dev/null || { echo "NOT READY"; exit 1; }
 echo ready; date; grep -E 'Backends selected|backend|MoE|Experts|KV cache size' $L | cut -c1-240 | sort -u | head -30
 export URL=http://127.0.0.1:$PORT NGPU=$((NN * 4)) WEIGHTS="maker's published checkpoint, unchanged" GPU="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)"
-export SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')" FLAGS="Polaris (ALCF), $NN nodes; tensor parallel $TP, $PP stages ($PART layers), memory $MEM, $PAR at once; node_bench.sh $(sha256sum $D/jobs/node_bench.sh | cut -c1-16)"
-for N in $FILES; do
+export SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')" FLAGS="Polaris (ALCF), $NN nodes; tensor parallel $TP, $PP stages ($PART layers), memory $MEM, $PAR at once; $(grep -om1 "X=(.*)" $D/jobs/node_bench.sh); node_bench.sh $(sha256sum $D/jobs/node_bench.sh | cut -c1-16)"
+for F in $FILES; do
+  N=${F%%:*}; unset SEEDS; [ "$F" = "$N" ] || export SEEDS=${F#*:}      # <file>:5 = only the first five seeds of each line
   echo "== $N"; date; python $D/jobs/farm.py release $N $KEY
   python $D/jobs/ask.py $N $KEY $PAR & A=$!
   while kill -0 $A 2>/dev/null; do      # more than 1 % cut among the first 200 answers of e55: stop and tell the paper session
