@@ -20,6 +20,12 @@ MODELS['nemotron-3.5-lightning-30b-nobudget'] = dict(NEMOTRON, think={}, max_tok
 MODELS['deepseek-v4.1-flash'] = dict(repo='deepseek-ai/DeepSeek-V4.1-Flash-1214', revision='1589ebaad349c28fa53ee02584ff0b48c1728522', think=dict(chat_template_kwargs=dict(thinking=True)),
                                      sampling=dict(top_p=1.0, top_k=None))      # the maker's values; benchmark asked for by Dimos, 27 December 2026
 
+# Second round of the comparison (plan 273f1fd of the main session, COMPARISON_RECORD.md in the exchange repository), 29 December 2026: all levels of both models, 128,000 tokens, H200, window 163,840, 128 at once
+for e in ('low', 'high', 'max'):
+    MODELS[f'deepseek-v4.1-flash-{e}-r2'] = dict(MODELS['deepseek-v4.1-flash'], served='deepseek-v4.1-flash', max_tokens=128000, think=dict(chat_template_kwargs=dict(thinking=True, reasoning_effort=e)))
+for e in ('low', 'medium', 'high', 'xhigh'):
+    MODELS[f'muse-glimmer-1.5-{e}-r2'] = dict(MODELS['muse-glimmer-1.5-medium'], served='muse-glimmer-1.5', max_tokens=128000, think=dict(reasoning_effort=e))
+
 
 def sampling(M):
     S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens'])) | M.get('sampling', {})
@@ -52,7 +58,7 @@ async def main(name, key, n):
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6 * 3600), connector=aiohttp.TCPConnector(limit=0),
                                      headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
         async def one(r):
-            b = dict(model=key, messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **sampling(M), **M['think'])
+            b = dict(model=M.get('served', key), messages=[dict(role='user', content=r['prompt'])], seed=r['seed'] if 'seed' in r else seed(r['id']), **sampling(M), **M['think'])
             if b['seed'] is None:
                 del b['seed']
             for k in range(3):
