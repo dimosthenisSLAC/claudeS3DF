@@ -330,3 +330,5 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 
 **Qwen3.5, seven sizes, 29 December, 15:20 (main session's go-ahead: download, load once, made-up questions only; no e55 or e56 answers yet):** downloads 51551369-51551375 to `/sdf/data/ssrl/chemcat/dsokaras/models/Qwen3.5-<size>`, every file compared with its checksum. `test_qwen.sbatch` + `probe_qwen.py`: 132 made-up requests at 128 at once, limit 128,000, thinking on, maker's sampling; results in `/sdf/group/ssrl/dsokaras/llm/runs_test/qwen3.5/`. Jobs 51551431 (one H200, six sizes) and 51551432 (four H200, 122B-A10B), lower priority than round 2. The Qwen models are not in `ask.py` on purpose.
 **DeepSeek holds e80_fair** (main session, until it writes again): all 6,400 ids blocked with `farm.py skip`; `release` does not free them. To run it after all: delete the claim files with the content `skip` in `runs/e80_fair__deepseek-v4.1-flash-high-r2/claims/`.
+
+**e80_fair, Muse medium, finished 29 December, 15:26:** 12,800 of 12,800, 0 cut, 0 empty, all hashes right, median 1,585 tokens, longest 7,430, 319.1 card minutes on two L40S. Pushed (bd28b6db).
