@@ -272,3 +272,4 @@ Polaris, 28 December: e55 and e56 are in `exchange/requests`, checksums right. C
 e71_writer: 32 complete, 0 cut, 0 empty (ae1fe38f), 2.5 card minutes. Nothing of the paper is open.
 
 **e72_writer (1 prompt, 4 seeds, 4 answers), 28 December 2026, Muse, preemptable:** `MAXTOK=32000`, prompt 40,861 tokens. sha256 starts with 8276f2a8c34144d5, as announced.
+e72_writer: 4 complete, 0 cut, 0 empty (7101de51), 1.3 card minutes. Nothing of the paper is open.
