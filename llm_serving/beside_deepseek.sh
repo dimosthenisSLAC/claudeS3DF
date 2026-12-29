@@ -20,4 +20,4 @@ for try in $(seq 500); do
   sleep 60
 done
 [ "$(left $N)" = 0 ] || { echo "$N still open"; exit 1; }
-rm -rf $R/${N}__$K-h200; cp -r $R/${N}__$K $R/${N}__$K-h200; XZ=1 flock ~/.push_exchange.lock ./push.sh $N $K-h200
+rm -rf $R/${N}__$K-h200; cp -a $R/${N}__$K $R/${N}__$K-h200; XZ=1 flock ~/.push_exchange.lock ./push.sh $N $K-h200

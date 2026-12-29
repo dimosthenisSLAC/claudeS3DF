@@ -8,7 +8,7 @@ import sys, os; sys.path.insert(0, '.'); import farm
 A = farm.answers(f'{farm.RUNS}/{sys.argv[1]}__{sys.argv[2]}'); print(sum(r['id'] not in A for r in farm.requests(sys.argv[1])))
 Y
 }
-name() { case " ${APART:-} " in *" $1 "*) rm -rf $RUNS/$1__$K-h200; cp -r $RUNS/$1__$K $RUNS/$1__$K-h200; echo $K-h200;; *) echo $K;; esac; }      # APART="<file> <file>": also run on Polaris, so the H200 answers get a name of their own
+name() { case " ${APART:-} " in *" $1 "*) rm -rf $RUNS/$1__$K-h200; cp -a $RUNS/$1__$K $RUNS/$1__$K-h200; echo $K-h200;; *) echo $K;; esac; }      # APART="<file> <file>": also run on Polaris, so the H200 answers get a name of their own
 pushes() { local T=() n l; for n in "${TODO[@]}"; do l=$(left $n); if [ "$l" = 0 ]; then echo "$(date '+%d %T') $n complete"; XZ=1 flock ~/.push_exchange.lock ./push.sh $n $(name $n) || T+=($n); else T+=($n); fi; done; TODO=("${T[@]}"); }
 cutcheck() { $P - $1 $K <<'Y'
 import sys, json, glob; sys.path.insert(0, '.'); import farm
