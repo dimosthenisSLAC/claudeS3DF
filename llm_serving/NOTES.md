@@ -292,3 +292,6 @@ e74_aside: 16 complete, 0 cut, 0 empty (48583a3f), on the server of an e73 job, 
 - Again in the queue: 8100015 (four nodes), 8100016 (two nodes), first try up to 2,700 s, files read ahead with 16 readers per node (`prewarm.sh`).
 **From the paper session, 28 December, 18:30:** (1) when DeepSeek serves, also e76_exact with it, `SEEDS=5` (1,095 answers), result `e76_exact__deepseek-v4.1-flash.jsonl.xz`; the file is on Polaris. The Muse order stays e73, e76, e75. (2) Until Friday (1 January 2027) as few Claude tokens as possible: no message for a pushed file (a script there pulls every ten minutes); write only if a job fails, DeepSeek cannot run or a decision is needed.
 Polaris: `--moe-backend marlin` is set by name for tensor parallel 8 x 2; the two 95 GiB files are spread over 32 targets and get their sha256 checked again in the next test (`logs/RESTRIPED_OK`), no benchmark before that.
+e76_exact: 2,190 complete, 0 cut, 0 empty (e7cc7c23). e73 first stage: 5,150, 0 cut, 0 empty (db0466e2); second stage runs since 19:15.
+
+**e77_clear (1,030 prompts, 10 seeds from 7200, 10,300 answers), 28 December 2026, Muse, preemptable:** settings of e73, longest prompt 31,476 tokens. sha256 starts with 5fc1114cf8fc5ce0, as announced. Order now: rest of e73, e77, e75, one after the other by itself, each in two stages.
