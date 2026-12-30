@@ -347,3 +347,5 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 **Qwen test, first try (51627360, 30 December, 07:57):** the 0.8B server stopped while compiling FlashInfer's sampler (`curand.h` not found; `CUDA_HOME` was set without the math libraries' folder). `CPATH` and a workspace outside home added to `test_qwen.sbatch`. New jobs 51627627 (0.8B, 2B), 51627628 (4B, 9B), 51627629 (27B, 35B-A3B, two cards); 122B-A10B is 51627630, on hold until e56 is done (`scontrol release 51627630`). The old H200 tests 51551431 and 51551432 are cancelled.
 
 **Qwen3.5 load test on L40S done, 30 December, 11:38:** all six sizes load; table in `COMPARISON_RECORD.md`. 4B, 9B, 27B, 35B-A3B: 132 of 132 finished and right. 2B: 123 finished, 0.8B: 78 finished; all others loop to 128,000 tokens. No answer beyond 81,920 tokens ever finished.
+
+**e81_fair_forms (30 December, 12:40; 2,680 prompts, 10 seeds from 8300; sha256 starts with 375e6b872bae5650):** the main session's commit says "runs at NERSC". Not run here.
