@@ -77,7 +77,10 @@ if __name__ == '__main__':
         C = claimed(d)
         print(sum(r['id'] not in A and r['id'] not in C for r in R))
     if what == 'release':
-        alive = set() if os.environ.get('ONE_JOB') else set(subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True).stdout.split())
+        q = None if os.environ.get('ONE_JOB') else subprocess.run(['squeue', '-h', '-u', os.environ['USER'], '-o', '%i'], capture_output=True, text=True, check=True)
+        if q and q.stderr.strip():                               # squeue can fail with exit code 0; then nothing is released
+            sys.exit('squeue: ' + q.stderr.strip())
+        alive = set(q.stdout.split()) if q else set()
         n = 0
         for i in claimed(d) - set(A):
             if open(f'{d}/claims/{i}').read() not in alive | {'skip', 'hold'}:
