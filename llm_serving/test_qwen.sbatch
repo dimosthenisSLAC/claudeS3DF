@@ -11,6 +11,7 @@
 HERE=$HOME/claudeS3DF/llm_serving; B=/sdf/group/ssrl/dsokaras/llm; O=${OUT:-$B/runs_test/qwen3.5}; mkdir -p $O; set -u; SRV=
 T=$(mktemp -d "${TMPDIR:-/tmp}/llm.XXXXXX"); trap '[ -n "$SRV" ] && { kill $SRV; wait $SRV; } 2>/dev/null; rm -rf "$T"' EXIT
 export XDG_CACHE_HOME=$T/xdg VLLM_CACHE_ROOT=$T/vllm TRITON_CACHE_DIR=$T/triton HF_HOME=$B/cache/hf HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1 PATH=$B/env/bin:$PATH VLLM_ENGINE_READY_TIMEOUT_S=7200
+N=/sdf/group/ssrl/dsokaras/sw/nvhpc/Linux_x86_64/26.1; export FLASHINFER_WORKSPACE_BASE=$T CUDA_HOME=$N/cuda/13.1 CPATH=$N/math_libs/13.1/targets/x86_64-linux/include      # the sampler is compiled at the first start; not in home
 export NGPU=$(nvidia-smi -L | wc -l) GPU="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)" SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')"; [ $NGPU -gt 1 ] && export OMP_NUM_THREADS=4 || export OMP_NUM_THREADS=1
 cd $HERE; echo "$(hostname) $NGPU x $GPU $SERVER"; BAD=0
 for S in "$@"; do
