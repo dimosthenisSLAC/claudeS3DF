@@ -5,7 +5,7 @@
 #SBATCH --requeue
 #SBATCH --open-mode=append
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
+#SBATCH --mem=64G
 #SBATCH --time=1-00:00:00
 #SBATCH --job-name=get-model
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out

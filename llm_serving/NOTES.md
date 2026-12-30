@@ -334,3 +334,5 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 **e80_fair, Muse medium, finished 29 December, 15:26:** 12,800 of 12,800, 0 cut, 0 empty, all hashes right, median 1,585 tokens, longest 7,430, 319.1 card minutes on two L40S. Pushed (bd28b6db).
 
 **Hold of e80_fair for DeepSeek lifted by the main session, 29 December, about 15:30:** runs as it is, level high, five seeds, after e55 at maximum. The `skip` markers are removed.
+
+**Qwen3.5 downloads complete, 29 December, 17:29:** all seven sizes, every file equal to its published checksum. The 122B-A10B job is listed as OUT_OF_MEMORY: its first attempt was killed at 32 GB (8 files at once), the retry in the same job finished and the check came after it (52 of 52). Seven partial files of the killed attempt (28 GB) deleted; `get_model.sbatch` now asks for 64 GB. The load tests wait for the H200 node like round 2: `lcls:default` is our only account on hopper and is at its node limit (AssocGrpNodeLimit), and the node has 4 CPUs free.
