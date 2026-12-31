@@ -356,3 +356,5 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 **Qwen3.8-27B** (revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0, Apache 2.0; asked for by the main session, made-up questions only): download 51717638, loading check 51717717 on two L40S (`serve_qwen38_l40s.sbatch`), levels low, medium, xhigh, presence_penalty 0. `ask.py` lets these keys answer only files named `load_...` until the wording of the real question is frozen. Waiting for the main session's `load_hard` file; the main session counts the right verdicts.
 
 **load_hard (4e135a84, 200 made-up questions, one seed each, sha256 starts with 5bbf39e50ceefb44):** Qwen3.8-27B at low, medium, xhigh on two L40S with `qwen38.sh`, after the download; the main session counts the right verdicts and names the level. The model stays locked to `load_` files until it writes.
+
+**Qwen3.8-27B, load_hard done, 30 December, 23:27:** 200 answers each at low, medium, xhigh, 0 cut, 0 empty, pushed; figures in part 8 of `COMPARISON_RECORD.md` (card minutes per answer 0.20, 0.27, 0.86). The cards wait for the frozen wording and the level.
