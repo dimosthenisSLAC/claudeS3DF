@@ -359,4 +359,4 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 
 **Qwen3.8-27B, load_hard done, 30 December, 23:27:** 200 answers each at low, medium, xhigh, 0 cut, 0 empty, pushed; figures in part 8 of `COMPARISON_RECORD.md` (card minutes per answer 0.20, 0.27, 0.86). The cards wait for the frozen wording and the level.
 
-**Qwen3.8-27B: medium is the level** (main session, 31 December; right verdicts low 91.1, medium 93.7, xhigh 94.3 %, equal to NERSC within the ranges). The large file comes when the wording is frozen; lock stays. e83_fair_listed runs at NERSC, not here.
+**Qwen3.8-27B: medium is the level** (main session, 30 December, 23:29; right verdicts low 91.1, medium 93.7, xhigh 94.3 %, equal to NERSC within the ranges). The large file comes when the wording is frozen; lock stays. e83_fair_listed runs at NERSC, not here.
