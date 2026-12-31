@@ -26,6 +26,11 @@ for e in ('low', 'high', 'max'):
 for e in ('low', 'medium', 'high', 'xhigh'):
     MODELS[f'muse-glimmer-1.5-{e}-r2'] = dict(MODELS['muse-glimmer-1.5-medium'], served='muse-glimmer-1.5', max_tokens=128000, think=dict(reasoning_effort=e))
 
+# Settings of the main session, 30 December 2026 (the maker's for thinking mode). 'only': no real questions before the wording is frozen, so only files whose name starts like this
+for e in ('low', 'medium', 'xhigh'):
+    MODELS[f'qwen3.8-27b-{e}'] = dict(repo='Qwen/Qwen3.8-27B', revision='37561816e66b5b9153b1b64c10968c18c1e6f4a0', served='qwen3.8-27b', max_tokens=128000, think=dict(reasoning_effort=e),
+                                      sampling=dict(top_k=20, min_p=0.0, presence_penalty=0.0), only='load_')
+
 
 def sampling(M):
     S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens'])) | M.get('sampling', {})
@@ -39,6 +44,8 @@ def seed(i):                       # case__level__seed__test, the workstation us
 
 async def main(name, key, n):
     M, url, job = MODELS[key], os.environ['URL'], os.environ['SLURM_JOB_ID']
+    if not name.startswith(M.get('only', '')):
+        sys.exit(f'{key} may only answer files that start with {M["only"]}')
     d = f'{farm.RUNS}/{name}__{key}'
     os.makedirs(d + '/claims', exist_ok=True)
     dst, R = f'{d}/{job}.jsonl', farm.requests(name)
