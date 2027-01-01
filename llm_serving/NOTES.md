@@ -373,3 +373,5 @@ Both finished by 11:43: 8 answers each, 0 cut, 0 empty, all hashes right, pushed
 
 **e85c_table_muse and e86c_table_muse (third round, 2 prompts and 4 seeds each, 16 answers), 1 January 2027, Muse medium:** settings of the rounds before, longest prompt 46,163 tokens, checksums 9ab9e5a2e73c70ca and 8c4437c5290074b3 as announced. The main session wants to hear of answers that stand out in length or form.
 Both finished by 11:53: 8 answers each, 0 cut, 0 empty, all hashes right, pushed. `form.py` (length and form only, no content) finds in e85c: 419, seed 8100 is not valid JSON; 419, seed 8101 has one entry (1,133 characters), its valid neighbours 20. In e86c all are valid; the second list is empty in 915, seed 8102, and in all four of 919. Told to the main session.
+
+**e85d_table_muse (fourth round, 1 prompt, 4 seeds, 4 answers), 1 January 2027, Muse medium:** settings as before, longest prompt 30,353 tokens, checksum c02537904633cbe5 as announced. The large file (about 15,000 short questions, Muse and Qwen3.8-27B) goes to NERSC; the main session says whether S3DF runs it too.
