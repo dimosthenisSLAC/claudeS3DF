@@ -4,9 +4,9 @@
 #SBATCH --qos=preemptable
 #SBATCH --exclude=sdfada008
 #SBATCH --gres=gpu:2
-#SBATCH --cpus-per-task=12
-#SBATCH --mem=96G
-#SBATCH --time=6:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=48G
+#SBATCH --time=2:30:00
 #SBATCH --job-name=qwen38
 #SBATCH --open-mode=append
 #SBATCH --output=/sdf/group/ssrl/dsokaras/llm/logs/%x-%j.out
