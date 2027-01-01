@@ -370,3 +370,5 @@ Both finished by 11:36: e85 8 answers, e86 12 answers, 0 cut, 0 empty, all hashe
 
 **e85b_table_muse and e86b_table_muse (2 prompts and 4 seeds each, 16 answers), 1 January 2027, 11:37, Muse medium:** second round of the tables, settings of e85 and e86 (`MAXTOK=64000 CTX=147456`), longest prompt 46,162 tokens, checksums 15c03607d3465561 and e8c22776743c2c4f as announced. Up to three more rounds may follow. The next large file (about 15,000 short questions for Muse and Qwen3.8-27B) is planned for NERSC.
 Both finished by 11:43: 8 answers each, 0 cut, 0 empty, all hashes right, pushed. One answer of e85b (419, seed 8103) has 1,006 tokens, the other seven 6,293 to 6,601; finish "stop", told to the main session.
+
+**e85c_table_muse and e86c_table_muse (third round, 2 prompts and 4 seeds each, 16 answers), 1 January 2027, Muse medium:** settings of the rounds before, longest prompt 46,163 tokens, checksums 9ab9e5a2e73c70ca and 8c4437c5290074b3 as announced. The main session wants to hear of answers that stand out in length or form.
