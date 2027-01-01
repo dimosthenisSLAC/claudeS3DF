@@ -391,3 +391,6 @@ Qwen jobs, 14:01: they asked for 12 CPUs, 96 GB and 4 h, used about 4 CPUs and 1
 Muse finished e89 at 15:02: 10,450 answers, 0 cut, 0 empty, hashes right, pushed (cb8d0626), 177.7 card minutes on four L40S in 45 minutes, median 1,041 tokens, longest 4,768. Qwen on e89 since 14:17 (51885617): 1,413 at 15:04, about 1,800 per hour and pair; second loop under `ssrl:isaac` started.
 
 **Order changed, 1 January 2027, 15:07 (main session; the wording of e89 is not used further):** Qwen stops e89_bar, runs e88_open_readers on all cards, leaves out e87_bar. Done without restarting the servers: the unasked ids of e89 (8,830) and e87 (all) blocked with `farm.py skip`; the jobs finish what they are answering and go on to e88. The partial e89 set is pushed marked as partial. `qwen38.sh` waits when another loop's job has the last requests.
+Qwen's partial e89 set pushed 15:13: 1,620 answers, file name and settings say "partial".
+
+**e90_third (1,737 prompts, three versions of the question, 10 seeds from 8800, 17,370 answers), 1 January 2027, Muse medium:** commit f93b6698, checksum 1bd5ba1abd1a9e86 as announced, longest prompt 1,039 tokens, settings of e89. Four L40S under `lcls:xpplx4919`, jobs 51888926 to 51888929, running since 15:14 beside Qwen on e88 (51885617, 51888308). If cards get short, e90 goes first.
