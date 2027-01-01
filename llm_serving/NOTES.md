@@ -366,3 +366,4 @@ e79_words: aedd5ae8 S3DF: e79_words, muse-glimmer-1.5-medium: 360 answers, 0 cut
 **e85_table_muse (2 prompts, 4 seeds from 8100, 8 answers), 1 January 2027, Muse medium, L40S, preemptable:** pushed by the main session at 11:17 without a message and without the note "NERSC", so run here; settings of the writer files (`MAXTOK=32000`; four seeds and long prompts as there). Longest prompt 24,521 tokens, sha256 starts with c109a4b31b1fdd67 (none was given).
 
 **e85_table_muse again, and e86_table_muse (3 prompts, 4 seeds, 12 answers; longest prompt 39,598 tokens; sha256 starts with be1be48ececb830e), 1 January 2027, 11:27:** the main session asks for at least 100,000 tokens of context and no limit below 60,000, so `MAXTOK=64000 CTX=147456` for both, one L40S each. The first e85 job (51874640, limit 32,000) was cancelled after two minutes of asking, no answer was complete.
+Both finished by 11:36: e85 8 answers, e86 12 answers, 0 cut, 0 empty, all hashes right, pushed.
