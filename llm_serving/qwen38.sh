@@ -7,5 +7,7 @@ for try in $(seq 50); do
   if [ -n "${FIRST:-}" ]; then J=$FIRST; FIRST=; else J=$(sbatch --parsable ${DEP:+-d $DEP} serve_qwen38_l40s.sbatch "$KEYS" "$FILES") || exit 1; DEP=; fi; echo "$(date '+%d %T') job $J"; sleep 20
   while alive $J; do sleep 60; done; sleep 10; ST=$(sacct -nX -j $J -o state%20,elapsed | tail -n 1); echo "$(date '+%d %T') $J $ST"
   for k in $KEYS; do for n in $FILES; do $P farm.py release $n $k > /dev/null; done; done; pushes; [ $OPEN = 0 ] && { echo ALL PUSHED; exit; }
+  # everything left is being asked by another loop's job: wait for it, send no new job
+  while free=0; for k in $KEYS; do for n in $FILES; do free=$((free + $($P farm.py left $n $k))); done; done; [ $free = 0 ]; do sleep 60; pushes > /dev/null; [ $OPEN = 0 ] && { echo ALL PUSHED; exit; }; done
   grep -qE "PREEMPTED|TIMEOUT" <<< "$ST" || { BAD=$((BAD+1)); [ $BAD -ge 2 ] && { echo "not a preemption, look at the logs"; tail -n 12 /sdf/group/ssrl/dsokaras/llm/logs/qwen38-$J.out | cut -c1-300; exit 1; }; }
 done
