@@ -132,6 +132,9 @@ if __name__ == '__main__':
         out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part' if 'cards_per_server' not in same[0] else 'several cards per server (cards_per_server); gpus counts the servers that took part; card_minutes counts every card',
                    cards=cards, card_minutes=round(sum(c['minutes'] for c in cards) * same[0].get('cards_per_server', 1), 1), first_question_to_last_answer_minutes=round((max(os.path.getmtime(f) for f in F) - t0) / 60, 1))
         out['parallel'] = S[0]['parallel'] if len({s['parallel'] for s in S}) == 1 else [s['parallel'] for s in S]      # in the order of 'cards'
+        left = [i for i in ids if i not in A and os.path.exists(f'{d}/claims/{i}') and open(f'{d}/claims/{i}').read() == 'skip']
+        if left:                                                 # left out on purpose, e.g. a file with only its first seeds
+            out['left_out'] = dict(requests=len(left), by_seed=dict(sorted(collections.Counter(i.rsplit('|', 1)[-1] for i in left).items())))
         json.dump(out, open(base + '.settings.json', 'w'), indent=1, ensure_ascii=False)
         skipped = sum(i not in A and open(f'{d}/claims/{i}').read() == 'skip' for i in ids if os.path.exists(f'{d}/claims/{i}'))
         print(json.dumps(dict(asked=len(ids), answered=len(have), skipped=skipped, missing=len(ids) - len(have) - skipped, finish=collections.Counter(a['finish'] for a in have), empty=sum(not a['answer'].strip() for a in have))))
