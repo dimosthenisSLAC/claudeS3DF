@@ -21,8 +21,8 @@ DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cu
 if [ "$DRV" -lt 595 ]; then export LD_LIBRARY_PATH=$B/compat/cuda-compat; fi       # the library must not be older than the driver
 export VLLM_API_KEY=$(python -c 'import secrets; print(secrets.token_hex(16))')      # other users share the node
 PORT=$(python -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
-if [ "$WHICH" = muse ]; then
-  KEY=muse-glimmer-1.5-medium; M=$B/models/Muse-Glimmer-1.5-30B-NVFP4
+if [[ "$WHICH" = muse || "$WHICH" = muse-* ]]; then      # muse: medium; muse-low, muse-high, muse-xhigh: the other levels
+  V=${WHICH#muse}; KEY=muse-glimmer-1.5${V:--medium}; M=$B/models/Muse-Glimmer-1.5-30B-NVFP4
   F=(--reasoning-parser muse_glimmer --limit-mm-per-prompt '{"image":0,"video":0}')
 else
   V=${WHICH#nemotron}; KEY=nemotron-3.5-lightning-30b${V:--2k}; M=$B/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4

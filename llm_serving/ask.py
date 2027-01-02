@@ -31,6 +31,11 @@ for e in ('low', 'medium', 'xhigh'):
     MODELS[f'qwen3.8-27b-{e}'] = dict(repo='Qwen/Qwen3.8-27B', revision='37561816e66b5b9153b1b64c10968c18c1e6f4a0', served='qwen3.8-27b', max_tokens=128000, think=dict(reasoning_effort=e),
                                       sampling=dict(top_k=20, min_p=0.0, presence_penalty=0.0), only=('load_', 'e87_bar', 'e88_open_readers', 'e89_bar', 'e93_bar', 'e94_open', 'e95_lists', 'e96_ground', 'e97_sides_wide', 'e99_lists', 'e100_bar', 'e101_blocks', 'e102_direct', 'e104_bar', 'e105_bar', 'e106_bar', 'e107_sides_51', 'e109_bar', 'e110_fits_bar', 'e111_fits_wide', 'e112_fits_bar', 'e113_fits_wide', 'e114_bar', 'e115_outside_bar', 'e116_bar_added', 'e117_bar_1', 'e117_bar_2', 'e119_look', 'e119_bar_2', 'e120_kinds', 'e120_kinds_controls', 'e121_kinds', 'e121_kinds_controls', 'e122_kinds', 'e122_kinds_controls', 'e123_pairs', 'e124_kinds', 'e124_kinds_controls', 'e125_pairs', 'e125_pairs_rest', 'e126_kinds', 'e126_kinds_single'))      # e87 to e89, e93 to e97, e99 to e117, e119, e120, e121, e122, e123, e124, e125, e126: main session, 1 January 2027
 
+# e140_efforts (main session, 2 January 2027): the other three levels of Muse on L40S, limit and window of round 2 and of the medium files since e100
+for e in ('low', 'high', 'xhigh'):
+    MODELS[f'muse-glimmer-1.5-{e}'] = dict(MODELS['muse-glimmer-1.5-medium'], max_tokens=128000, think=dict(reasoning_effort=e))
+ONE_SEED = {'e140_efforts': 15500}      # the file names no seed, the message does: this one for every request
+
 
 def sampling(M):
     S = dict(SAMPLING, max_tokens=M.get('max_tokens', SAMPLING['max_tokens'])) | M.get('sampling', {})
@@ -49,6 +54,8 @@ async def main(name, key, n):
     d = f'{farm.RUNS}/{name}__{key}'
     os.makedirs(d + '/claims', exist_ok=True)
     dst, R = f'{d}/{job}.jsonl', farm.requests(name)
+    if name in ONE_SEED:
+        R = [dict(r, seed=ONE_SEED[name]) for r in R]
     done = set(farm.answers(d))
     todo = [r for r in R if r['id'] not in done]
     steps = [s.split(',') for s in os.environ.get('ASK_FIRST', '').split(';')]      # ASK_FIRST='<text>[,<text>][;<text>...]': ids with a text of the first step first, then those of the second, the rest in file order
@@ -61,7 +68,7 @@ async def main(name, key, n):
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     EARLIER.update(earlier(dst))
     out = open(dst, 'a')
-    rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id' if seed(R[0]['id']) is not None else 'none given, none sent'
+    rule = f'{ONE_SEED[name]} for every request' if name in ONE_SEED else 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id' if seed(R[0]['id']) is not None else 'none given, none sent'
     settings(M, dst, stamp, n, 0, 0, rule)
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6 * 3600), connector=aiohttp.TCPConnector(limit=0),
                                      headers={'Authorization': 'Bearer ' + os.environ['VLLM_API_KEY']}) as s:
