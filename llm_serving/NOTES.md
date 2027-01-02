@@ -413,3 +413,4 @@ e92 finished 16:53: 10,830 answers, 0 cut, 0 empty, hashes right, pushed (8a8676
 e91c finished 17:06: 32 answers, 0 cut, 0 empty, hashes right, pushed (c0b45b39), all valid JSON with two lists, longest 13,076 tokens. Muse on e93 and e94 since 16:58 (nine cards), Qwen on e93 since 17:02 (two pairs; a third pair under `ssrl:isaac` requested).
 
 **e91d_tables (fourth round, 3 prompts, 4 seeds, 12 answers), 1 January 2027, 17:08, Muse medium:** commit 43fb9ee6, checksum 99f157f42899c359 (none was announced), longest prompt 14,139 tokens, settings of e91c, one card beside e93 and e94. Identical answers in the later rounds are expected (main session: only named faults are corrected). Qwen's third pair runs since 17:06.
+e91d finished 17:16: 12 answers, 0 cut, 0 empty, hashes right, pushed (7ee2033e), all valid JSON with two lists, longest 11,117 tokens.
