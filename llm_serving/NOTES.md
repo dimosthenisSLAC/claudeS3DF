@@ -487,3 +487,5 @@ Muse finished e117_bar 01:52: 23,640 answers, 0 cut, 0 empty, hashes right, push
 
 **e119_look (two wordings side by side; 1,266 prompts, five seeds, 6,330 answers), both models, 2 January 2027:** commit ad6c056d, content checksum b87d61ace2e9ec03 (as announced), settings as before. The better wording then goes into the full round. Nothing of Qwen's e117_bar_2 is needed from here any more.
 Muse finished e119_look 02:13: 6,330 answers, 0 cut, 0 empty, hashes right, pushed (8eb33634), 111.0 card minutes, median 937 tokens, longest 3,990.
+
+**e120_kinds (434 short prompts, ten seeds 11400 to 11409, 4,340 answers), both models, 2 January 2027, 02:17:** commit 6cf88409, checksums 5e143f2733cb83b5 (content) and dc0f0b60c2b13418 (compressed), longest prompt 1,429 tokens, settings as before. For Qwen ahead of the rest of e119_look (2,834 of 6,330 answered), which follows.
