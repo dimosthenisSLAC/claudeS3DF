@@ -566,3 +566,5 @@ Main session, 09:47: the seeds 14800 to 14809 of e136_pairs are right (its messa
 
 **e137_propose (24 short prompts, ten seeds 15000 to 15009, 240 answers), Muse, 2 January 2027, behind e136_pairs:** commit 60fa547e, content checksum fb17b495b4b2a865 as announced, longest prompt 153 tokens, settings as before.
 Muse finished e136_pairs 10:34: 24,100 answers, 0 cut, 0 empty, hashes right, pushed (b473fea3), 544.6 card minutes, median 1,132 tokens, longest 5,761. e137_propose 10:35: 240 answers, 0 cut, 0 empty, hashes right, pushed (c316913d), 5.3 card minutes. List empty, cards given back. Next, when the rules are frozen: main test, first step (about 12,000 answers), then pairs (about 34,000).
+
+**e138_kinds (12,273 prompts, one seed each, 15300 to 15309) and e139_controls (888 prompts, ten seeds 15400 to 15409, 8,880 answers), Muse, 2 January 2027, 10:55, in this order:** commit dff60c25, content checksums 8ac4c7a294af5049 and 93eefdbd90751129 as announced, longest prompts 2,732 and 1,732 tokens, settings of e136. Each file pushed when complete. The second step (about 34,000 answers) follows when the first is in.
