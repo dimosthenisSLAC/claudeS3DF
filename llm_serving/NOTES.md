@@ -416,3 +416,4 @@ e91c finished 17:06: 32 answers, 0 cut, 0 empty, hashes right, pushed (c0b45b39)
 e91d finished 17:16: 12 answers, 0 cut, 0 empty, hashes right, pushed (7ee2033e), all valid JSON with two lists, longest 11,117 tokens.
 
 **e91e_tables (fifth and last round, 2 prompts, 4 seeds, 8 answers), 1 January 2027, 17:18, Muse medium:** commit 8aefa491, checksum 606ebd9c65a49191 (none was announced), longest prompt 14,916 tokens, settings of e91d, one card. Qwen on e93 goes on until the main session says that NERSC has it complete (six nodes there since about 17:08).
+e93 finished with Muse 17:24: 9,490 answers, 0 cut, 0 empty, hashes right, pushed (ff6e6e9d), 143.9 card minutes in 24 minutes on six L40S, median 997 tokens, longest 3,988. e91e finished 17:25: 8 answers, 0 cut, 0 empty, pushed (58697372), all valid JSON with two lists.
