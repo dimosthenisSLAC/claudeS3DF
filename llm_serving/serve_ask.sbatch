@@ -33,7 +33,8 @@ else
 fi
 [ -z "${GATE:-}" ] || python $HERE/gate.py check $NAME $KEY $GATE "$GATE_FORM"      # GATE="60 58": trial size, needed
 [ -z "${UNHOLD:-}" ] || python $HERE/farm.py unhold $NAME $KEY
-[ "$(python $HERE/farm.py left $NAME $KEY)" -gt 0 ] || { echo nothing left; exit 0; }
+cd $HERE; [ "$NAME" = @queue ] && W=$(python fileq.py next $KEY) || W=$NAME      # @queue: the files of the list of keep.py, in its order
+[ -n "$W" ] && [ "$(python $HERE/farm.py left $W $KEY)" -gt 0 ] || { echo nothing left; exit 0; }
 F+=(--max-model-len ${CTX:-24576} --max-num-seqs "$PAR" --gpu-memory-utilization 0.92 --enable-prefix-caching)
 export URL=http://127.0.0.1:$PORT NGPU=1 FLAGS="${F[*]}" WEIGHTS="maker's NVFP4 checkpoint, run as W4A16 (4-bit weights, 16-bit arithmetic)"
 export GPU="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)" SERVER="vLLM $(python -c 'import importlib.metadata as m; print(m.version("vllm"))')"
@@ -47,4 +48,4 @@ for i in $(seq 240); do
 done
 curl -sf -m 3 $URL/health >/dev/null || { echo SERVER NOT READY; exit 1; }
 echo ready; date
-python $HERE/ask.py $NAME $KEY $PAR
+if [ "$NAME" != @queue ]; then python $HERE/ask.py $NAME $KEY $PAR; else while N=$(python fileq.py next $KEY); [ -n "$N" ]; do echo "== $N"; date; python ask.py $N $KEY $PAR || sleep 20; done; fi

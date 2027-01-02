@@ -26,4 +26,5 @@ for i in $(seq 700); do curl -sf -m 3 $URL/health > /dev/null && break; kill -0 
 curl -sf -m 3 $URL/health > /dev/null || { echo NOT READY; exit 1; }
 echo "ready after $((SECONDS-t)) s"; grep -aE 'KV cache size' $L | sed 's/^([^)]*) *//' | cut -c1-200 | head -2; cd $HOME/claudeS3DF/llm_serving
 python probe_r2.py qwen3.8-27b $KEYS
+if [ "$FILES" = @queue ]; then while N=$(python fileq.py next $KEYS); [ -n "$N" ]; do echo "== $N $KEYS"; date; python ask.py $N $KEYS 128 || sleep 20; done; FILES=; fi      # @queue: the files of the list of keep.py
 for K in $KEYS; do for N in $FILES; do echo "== $N $K"; date; python ask.py $N $K 128; done; done; date
