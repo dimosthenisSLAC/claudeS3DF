@@ -492,3 +492,4 @@ Muse finished e119_look 02:13: 6,330 answers, 0 cut, 0 empty, hashes right, push
 **e120_kinds_controls (888 prompts, ten seeds 11420 to 11429, 8,880 answers), both models, 02:19:** commit f2cd3dc3, content checksum 68d67440f649ba8d (as announced). Right after e120_kinds; for Qwen also before the rest of e119_look.
 Muse finished e120_kinds 02:28: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (355c7fa6), 64.9 card minutes, median 820 tokens, longest 3,220.
 Muse finished e120_kinds_controls 02:35: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (63ac4816), 80.7 card minutes, median 579 tokens, longest 2,693. Its list is empty.
+02:38: Qwen finishes e120_kinds only; its e120_kinds_controls is not started and its e119_look stays at 3,804 of 6,330 answers, not pushed (main session: one sentence is corrected, a new pair of files of the same size follows).
