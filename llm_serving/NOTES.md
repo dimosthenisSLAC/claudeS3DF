@@ -503,3 +503,4 @@ Muse finished e121_kinds_controls 03:04: 8,880 answers, 0 cut, 0 empty, hashes r
 Muse finished e122_kinds 03:11: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (1406b869), 58.8 card minutes, median 714 tokens, longest 3,643.
 Muse finished e122_kinds_controls 03:17: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (342ab2e4), 71.8 card minutes, median 534 tokens, longest 2,400. Its list is empty.
 Next (main session, 03:20): e123_pairs, about 1,600 to 1,700 prompts, ten answers, both models, 15 to 25 minutes after Qwen's e122_kinds; for Qwen ahead of its e122_kinds_controls, which it begins before and ends after. Unlocked in `ask.py`.
+Qwen finished e122_kinds 03:39: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (c6db6d9b), median 1,809 tokens, longest 11,621. On e122_kinds_controls (1,379 of 8,880) until e123_pairs comes.
