@@ -23,7 +23,7 @@ A = [json.loads(l) for l in (open(p) if os.path.exists(p) else lzma.open(p + '.x
 print(n, 'hash right', sum(a.get('prompt_sha256') == Q[a['id']] for a in A), 'of', len(A), '| requests', len(Q))
 Y
     exit; }
-  grep -qE "PREEMPTED|TIMEOUT" <<< "$ST" || { echo "not a preemption or time limit, look at the logs"; exit 1; }
+  grep -qE "PREEMPTED|TIMEOUT" <<< "$ST" || { [ "$($P farm.py left $N $K)" != 0 ] && [ ${AGAIN:=0} -lt 2 ] && grep -q COMPLETED <<< "$ST"; } && AGAIN=$((${AGAIN:-0}+1)) || { echo "not a preemption or time limit, look at the logs"; exit 1; }
   submit
 done
 echo "100 rounds, still open"; exit 1
