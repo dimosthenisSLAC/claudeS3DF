@@ -417,3 +417,7 @@ e91d finished 17:16: 12 answers, 0 cut, 0 empty, hashes right, pushed (7ee2033e)
 
 **e91e_tables (fifth and last round, 2 prompts, 4 seeds, 8 answers), 1 January 2027, 17:18, Muse medium:** commit 8aefa491, checksum 606ebd9c65a49191 (none was announced), longest prompt 14,916 tokens, settings of e91d, one card. Qwen on e93 goes on until the main session says that NERSC has it complete (six nodes there since about 17:08).
 e93 finished with Muse 17:24: 9,490 answers, 0 cut, 0 empty, hashes right, pushed (ff6e6e9d), 143.9 card minutes in 24 minutes on six L40S, median 997 tokens, longest 3,988. e91e finished 17:25: 8 answers, 0 cut, 0 empty, pushed (58697372), all valid JSON with two lists.
+
+**Qwen on e93 and e94 stopped, 1 January 2027, 17:31:** NERSC has both complete (main session). Our partial e93 answers stay in the runs folder, not pushed.
+
+**e95_lists (434 prompts, 3 seeds from 9100, 1,302 answers per model), 1 January 2027, 17:32, first priority, Muse medium and Qwen3.8-27B medium:** commit 8fb22a91, checksum 587acc602687bb36 as announced, longest prompt 953 tokens, settings of e88. Muse on up to four L40S, Qwen on up to three pairs; `e95_lists` unlocked in `ask.py`. Muse's e94 finishes beside it. Next: one more file of about 9,600 answers per model.
