@@ -511,3 +511,4 @@ Qwen finished e122_kinds 03:39: 4,340 answers, 0 cut, 0 empty, hashes right, pus
 Muse finished e124_kinds 04:01: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (22c5eb7f), 58.4 card minutes, median 675 tokens, longest 2,813.
 Muse finished e123_pairs 04:24: 17,690 answers, 0 cut, 0 empty, hashes right, pushed (58fc37fd), 261.9 card minutes, median 909 tokens, longest 5,843.
 Muse finished e124_kinds_controls 04:30: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (3769d862), 74.2 card minutes, median 511 tokens, longest 2,400. Its list is empty.
+Next (main session, 04:33): e125_pairs, about 2,300 prompts, ten answers, both models, 15 to 20 minutes after Qwen's e124_kinds if the models agree well enough; it replaces Qwen's e123_pairs, which goes on until then and is then pushed as a partial file. Unlocked in `ask.py`. NERSC's three jobs still wait.
