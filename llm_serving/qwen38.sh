@@ -5,7 +5,7 @@ pushes() { OPEN=0; for k in $KEYS; do for n in $FILES; do [ -n "${DONE[$n$k]:-}"
   if [ "$o" = 0 ]; then XZ=1 flock ~/.push_exchange.lock ./push.sh $n $k && DONE[$n$k]=1 || OPEN=1; else echo "$(date '+%d %T') $n $k: open $o"; OPEN=1; fi; done; done; }
 for try in $(seq 50); do
   if [ -n "${FIRST:-}" ]; then J=$FIRST; FIRST=; else J=$(sbatch --parsable ${DEP:+-d $DEP} serve_qwen38_l40s.sbatch "$KEYS" "$FILES") || exit 1; DEP=; fi; echo "$(date '+%d %T') job $J"; sleep 20
-  while alive $J; do sleep 60; done; sleep 10; ST=$(sacct -nX -j $J -o state%20,elapsed | tail -n 1); echo "$(date '+%d %T') $J $ST"
+  i=0; while alive $J; do sleep 60; i=$((i+1)); [ $((i%3)) = 0 ] && pushes > /dev/null; done; sleep 10; ST=$(sacct -nX -j $J -o state%20,elapsed | tail -n 1); echo "$(date '+%d %T') $J $ST"
   for k in $KEYS; do for n in $FILES; do $P farm.py release $n $k > /dev/null; done; done; pushes; [ $OPEN = 0 ] && { echo ALL PUSHED; exit; }
   # everything left is being asked by another loop's job: wait for it, send no new job
   while free=0; for k in $KEYS; do for n in $FILES; do free=$((free + $($P farm.py left $n $k))); done; done; [ $free = 0 ]; do sleep 60; pushes > /dev/null; [ $OPEN = 0 ] && { echo ALL PUSHED; exit; }; done

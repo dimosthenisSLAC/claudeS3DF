@@ -408,3 +408,5 @@ e91b finished 16:52: 68 answers, 0 cut, 0 empty, hashes right, pushed (d054eb58)
 e92 finished 16:53: 10,830 answers, 0 cut, 0 empty, hashes right, pushed (8a867613), 144.1 card minutes in 21 minutes on seven L40S, median 818 tokens, longest 5,043.
 
 **e91c_tables (third round, 8 prompts, 4 seeds, 32 answers), 1 January 2027, 16:55, Muse medium:** commit f40c0c14, checksum ddedb876fea4e987 (none was announced), longest prompt 16,110 tokens, settings of e91b, one card. No cards are held without work between files; a server needs about 4 minutes to start.
+
+**e93_bar (949 prompts, seeds from 8900, 9,490 answers) and e94_open (572 prompts, seeds from 8920, 5,720 answers), 1 January 2027, 16:58:** commit ffc2057c, checksums 70752b27650e8a0b and 80b8e158951de905 as announced, longest prompts 1,026 and 995 tokens. Muse medium (settings of e92): e93 first, on six L40S, e94 beside it on three. Qwen3.8-27B medium (settings of e88 and e89), e93 then e94, two or three pairs of L40S; also sent to NERSC, the centre that finishes a file first counts. `qwen38.sh` now pushes a complete file while its job goes on with the next one.
