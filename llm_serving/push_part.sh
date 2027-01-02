@@ -16,4 +16,4 @@ E
 cd $E; git add s3df/answers/partial/${N}__${K}__part.*; git commit -qm "S3DF: $N, $K: PARTIAL, $S
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_014SPw8AhqhydpfwNemxDc33"; git pull -q --rebase --autostash; git push -q; git log -1 --format='%h %s'
+Claude-Session: https://claude.ai/code/session_014SPw8AhqhydpfwNemxDc33"; for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep $((3 * i)); done; [ -z "$(git log --oneline @{u}..)" ]; git log -1 --format='%h %s'

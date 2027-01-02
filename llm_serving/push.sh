@@ -14,9 +14,10 @@ PY
 echo "$S"; A=$F.jsonl
 if [ -n "$XZ" ] || [ "$(stat -c %s $A)" -gt 20000000 ]; then xz -T1 -kf $A; mv $A /sdf/group/ssrl/dsokaras/llm/runs/${N}__$K.merged; git rm -q --cached --ignore-unmatch $A; A=$A.xz; fi      # over 20 MB, or XZ=1: handed back as .xz
 git add $A $F.settings.json
-git diff --cached --quiet && { echo nothing new; exit 0; }
+up() { for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && return 0; sleep $((3 * i)); done; return 1; }      # somebody else may push between our pull and our push: once more
+git diff --cached --quiet && { echo nothing new; [ -z "$(git log --oneline @{u}..)" ] || up; exit; }      # a commit of an earlier try that did not get through goes now
 git commit -q -m "S3DF: $N, $K: $S
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_014SPw8AhqhydpfwNemxDc33"
-git pull -q --rebase; git push -q; git log --oneline -1
+up; git log --oneline -1
