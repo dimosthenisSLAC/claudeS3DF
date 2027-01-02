@@ -29,7 +29,7 @@ for e in ('low', 'medium', 'high', 'xhigh'):
 # Settings of the main session, 30 December 2026 (the maker's for thinking mode). 'only': no real questions before the wording is frozen, so only files whose name starts like this
 for e in ('low', 'medium', 'xhigh'):
     MODELS[f'qwen3.8-27b-{e}'] = dict(repo='Qwen/Qwen3.8-27B', revision='37561816e66b5b9153b1b64c10968c18c1e6f4a0', served='qwen3.8-27b', max_tokens=128000, think=dict(reasoning_effort=e),
-                                      sampling=dict(top_k=20, min_p=0.0, presence_penalty=0.0), only=('load_', 'e87_bar', 'e88_open_readers', 'e89_bar', 'e93_bar', 'e94_open', 'e95_lists', 'e96_ground', 'e97_sides_wide', 'e99_lists', 'e100_bar', 'e101_blocks'))      # e87 to e89, e93 to e97, e99 to e101: main session, 1 January 2027
+                                      sampling=dict(top_k=20, min_p=0.0, presence_penalty=0.0), only=('load_', 'e87_bar', 'e88_open_readers', 'e89_bar', 'e93_bar', 'e94_open', 'e95_lists', 'e96_ground', 'e97_sides_wide', 'e99_lists', 'e100_bar', 'e101_blocks', 'e102_direct'))      # e87 to e89, e93 to e97, e99 to e102: main session, 1 January 2027
 
 
 def sampling(M):
