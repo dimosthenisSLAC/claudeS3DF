@@ -540,3 +540,6 @@ Muse finished e128_kinds 07:26: 4,330 answers, 0 cut, 0 empty, hashes right, pus
 Muse finished e126_pairs 07:34: 24,140 answers, 0 cut, 0 empty, hashes right, pushed (9df8567c), median 1,085 tokens, longest 6,884.
 **Card time of interrupted files:** when a server came back to a file it had left for another one, the clock started again, so `card_minutes` was too low: e126_pairs 79.3 (by the answers' own times 430.6), e123_pairs 261.9 (293.1), e125_pairs partial 180.5 (278.8), all Muse; noted in their settings files. All other files e100 to e139 checked, none more than 10 percent too low. `ask.py` and `farm.py` keep the time of earlier runs from now on.
 Muse finished e130_controls 07:37: 3,720 answers, 0 cut, 0 empty, hashes right, pushed (e6ac271e), 45.5 card minutes, median 670 tokens, longest 3,034.
+Muse finished e129_kinds 07:42: 4,330 answers, 0 cut, 0 empty, hashes right, pushed.
+
+**e131_kinds (one description and one kind at a time; 3,309 prompts, seeds 13500 to 13509, 33,090 answers), Muse, 2 January 2027, 07:43:** commit 5a760c9e, content checksum 6553f19ac5666b77 (as announced), longest prompt 1,891 tokens, settings as before. In 15 to 20 minutes a second-step file of about 2,400 prompts follows and goes first.
