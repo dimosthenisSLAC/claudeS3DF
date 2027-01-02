@@ -543,3 +543,6 @@ Muse finished e130_controls 07:37: 3,720 answers, 0 cut, 0 empty, hashes right, 
 Muse finished e129_kinds 07:42: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (430e2aad, 07:43).
 
 **e131_kinds (one description and one kind at a time; 3,309 prompts, seeds 13500 to 13509, 33,090 answers), Muse, 2 January 2027, 07:43:** commit 5a760c9e, content checksum 6553f19ac5666b77 (as announced), longest prompt 1,891 tokens, settings as before. In 15 to 20 minutes a second-step file of about 2,400 prompts follows and goes first.
+Muse finished e131_kinds 08:11: 33,090 answers, 0 cut, 0 empty, hashes right, pushed (27f5336b), 281.7 card minutes, median 459 tokens, longest 2,836.
+
+**e132_pairs (the pairs of e126 with sharper definitions; 2,414 prompts, ten answers, 24,140 answers), Muse, 2 January 2027, 08:12:** commit 9e2aa63a, content checksum 01521308a0acd294 (none was announced), seeds 14100 to 14109 in the file (the message said 13600 to 13609 and to take them from the file), longest prompt 1,385 tokens, settings as before.
