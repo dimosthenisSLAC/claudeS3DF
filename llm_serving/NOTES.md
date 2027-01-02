@@ -565,3 +565,4 @@ NERSC (main session, counted 2 January 2027, 09:23): 392,328 complete answers, 6
 Main session, 09:47: the seeds 14800 to 14809 of e136_pairs are right (its message had said 14300). Started 09:45 on twelve L40S.
 
 **e137_propose (24 short prompts, ten seeds 15000 to 15009, 240 answers), Muse, 2 January 2027, behind e136_pairs:** commit 60fa547e, content checksum fb17b495b4b2a865 as announced, longest prompt 153 tokens, settings as before.
+Muse finished e136_pairs 10:34: 24,100 answers, 0 cut, 0 empty, hashes right, pushed (b473fea3), 544.6 card minutes, median 1,132 tokens, longest 5,761. e137_propose 10:35: 240 answers, 0 cut, 0 empty, hashes right, pushed (c316913d), 5.3 card minutes. List empty, cards given back. Next, when the rules are frozen: main test, first step (about 12,000 answers), then pairs (about 34,000).
