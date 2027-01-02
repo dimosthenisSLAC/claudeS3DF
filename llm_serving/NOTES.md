@@ -473,3 +473,4 @@ Muse finished e112 (177 answers, 63591568) and e113 (525 answers, 9d673e00) at 2
 
 **e116_bar_added (13 prompts, ten seeds, 130 answers), both models, 1 January 2027, 23:12:** right after e114 for Muse, after e113 and before e115 for Qwen; commit and checksum in the exchange log; settings as before. Unlocked in `ask.py`.
 Qwen finished e112 23:15 (177 answers, c70ffa60) and e113 23:28 (525 answers, 224618b1): 0 cut, 0 empty, hashes right. e116: commit 48b0df8d, checksum 160fa527d3749cbb (none was announced).
+Qwen finished e116 23:36 (130 answers, e93d13af). Muse finished e114 23:46 (22,590 answers, 862fdbb4, 377.8 card minutes in 36 minutes on twelve L40S, median 1,099 tokens, longest 4,369) and e116 23:46 (130 answers, 2a2b7a14): 0 cut, 0 empty, hashes right.
