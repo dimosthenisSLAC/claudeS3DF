@@ -467,3 +467,4 @@ Muse finished e110 (177 answers, d5aff3af) and e111 (525 answers, 3adb307f) at 2
 Qwen finished e110 22:42 (177 answers, 0 cut, 0 empty, b4292c57).
 
 **e112_fits_bar (59 prompts, seeds 10320 to 10322) and e113_fits_wide (175 prompts, seeds 10330 to 10332), both models, 1 January 2027, 22:46, first in line (one sentence changed against e110 and e111):** commit 1523de95, checksums 36220f0584574757 and 9d93cd19e491849d (none were announced), longest prompts 11,705 and 8,527 tokens, settings as before. Qwen's e111 dropped at 355 of 525 answers, not pushed. Next: e114_bar (about 1,960 prompts, ten seeds, both models), towards midnight or 1:00.
+Muse finished e112 (177 answers, 63591568) and e113 (525 answers, 9d673e00) at 22:51: 0 cut, 0 empty, hashes right, 24.4 card minutes together.
