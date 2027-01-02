@@ -404,3 +404,4 @@ e90 finished 16:25: 17,370 answers, 0 cut, 0 empty, hashes right, pushed (ca93eb
 e91 finished 16:36: 96 answers, 0 cut, 0 empty, hashes right, pushed (425fba49), median 9,020 tokens. Form: 737 seeds 8101 and 8102 are not valid JSON, 738 seed 8101 lacks the second list, some second lists are empty; told to the main session.
 
 **e91b_tables (second round, 17 prompts, 4 seeds, 68 answers), 1 January 2027, 16:40, Muse medium:** commit d069af0b, checksum 78c0f5f15c6ff36d as announced, longest prompt 17,056 tokens, settings of e91, two cards beside e92.
+e91b finished 16:52: 68 answers, 0 cut, 0 empty, hashes right, pushed (d054eb58), all valid JSON with two lists, longest 10,060 tokens.
