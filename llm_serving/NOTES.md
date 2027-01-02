@@ -490,3 +490,4 @@ Muse finished e119_look 02:13: 6,330 answers, 0 cut, 0 empty, hashes right, push
 
 **e120_kinds (434 short prompts, ten seeds 11400 to 11409, 4,340 answers), both models, 2 January 2027, 02:17:** commit 6cf88409, checksums 5e143f2733cb83b5 (content) and dc0f0b60c2b13418 (compressed), longest prompt 1,429 tokens, settings as before. For Qwen ahead of the rest of e119_look (2,834 of 6,330 answered), which follows.
 **e120_kinds_controls (888 prompts, ten seeds 11420 to 11429, 8,880 answers), both models, 02:19:** commit f2cd3dc3, content checksum 68d67440f649ba8d (as announced). Right after e120_kinds; for Qwen also before the rest of e119_look.
+Muse finished e120_kinds 02:28: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (355c7fa6), 64.9 card minutes, median 820 tokens, longest 3,220.
