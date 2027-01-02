@@ -464,3 +464,6 @@ Main session, 22:10: the check is passed (e109). Qwen's e109 taken off (complete
 
 **e110_fits_bar (59 prompts, seeds 10300 to 10302, 177 answers) and e111_fits_wide (175 prompts, seeds 10310 to 10312, 525 answers), both models, 1 January 2027, 22:17, first in line:** commit aa46bfcc, checksums b11ec99d9c51c4b2 and 5abfd1ff542cb146 (none were announced), longest prompts 11,675 and 8,497 tokens, settings as before. Qwen's e107 stopped (request replaced); its `ask.py` was ended inside the running jobs (`srun --overlap pkill`), the servers took e110 within 30 s. The main test comes later than midnight under another name; the 90 extra seeds as nine files of ten.
 Muse finished e110 (177 answers, d5aff3af) and e111 (525 answers, 3adb307f) at 22:24: 0 cut, 0 empty, hashes right, 24.2 card minutes together.
+Qwen finished e110 22:42 (177 answers, 0 cut, 0 empty, b4292c57).
+
+**e112_fits_bar (59 prompts, seeds 10320 to 10322) and e113_fits_wide (175 prompts, seeds 10330 to 10332), both models, 1 January 2027, 22:46, first in line (one sentence changed against e110 and e111):** commit 1523de95, checksums 36220f0584574757 and 9d93cd19e491849d (none were announced), longest prompts 11,705 and 8,527 tokens, settings as before. Qwen's e111 dropped at 355 of 525 answers, not pushed. Next: e114_bar (about 1,960 prompts, ten seeds, both models), towards midnight or 1:00.
