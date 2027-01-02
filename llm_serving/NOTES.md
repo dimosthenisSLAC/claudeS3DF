@@ -527,3 +527,6 @@ New claim word `later` (`farm.py`, `fileq.py`): second part of a file; stays beh
 Muse finished e126_kinds 06:16: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (0a9faaaf), 52.4 card minutes, median 666 tokens, longest 2,478.
 Muse finished e126_kinds_controls 06:22: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (c09e4164), 66.9 card minutes, median 476 tokens, longest 2,014.
 Muse finished e126_kinds_single 06:27: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (397950a8), 58.3 card minutes, median 651 tokens, longest 3,900. Back on e125_pairs up to the first 13,600 answers.
+Muse's e125_pairs 06:39: partial file pushed (6f88db86), 13,912 answers, the first 1,360 prompts with all ten, 0 cut, 0 empty, hashes right; the rest is dropped (14,708 answers on disk).
+
+**e126_pairs (2,414 prompts, ten answers), Muse only, 2 January 2027, 06:41:** replaces e125_pairs; commit 7bac6e24, content checksum 7082effbd2d68856, settings as before. Qwen runs it at NERSC in two halves. Next: e127_kinds (about 433 prompts, ten answers, Muse), goes first when it comes.
