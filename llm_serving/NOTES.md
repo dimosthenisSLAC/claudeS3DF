@@ -526,3 +526,4 @@ New claim word `later` (`farm.py`, `fileq.py`): second part of a file; stays beh
 06:00: NERSC runs Qwen's e126_kinds, controls and e126_kinds_single since 05:59 (main session), so Qwen is stopped here, its e126 answers not pushed, its jobs ended, Muse's waiting jobs released. From now on NERSC carries Qwen's large files (two 40 GB cards a server are enough there), S3DF keeps to Muse. Muse's order unchanged.
 Muse finished e126_kinds 06:16: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (0a9faaaf), 52.4 card minutes, median 666 tokens, longest 2,478.
 Muse finished e126_kinds_controls 06:22: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (c09e4164), 66.9 card minutes, median 476 tokens, longest 2,014.
+Muse finished e126_kinds_single 06:27: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (397950a8), 58.3 card minutes, median 651 tokens, longest 3,900. Back on e125_pairs up to the first 13,600 answers.
