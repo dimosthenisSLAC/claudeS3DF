@@ -405,3 +405,6 @@ e91 finished 16:36: 96 answers, 0 cut, 0 empty, hashes right, pushed (425fba49),
 
 **e91b_tables (second round, 17 prompts, 4 seeds, 68 answers), 1 January 2027, 16:40, Muse medium:** commit d069af0b, checksum 78c0f5f15c6ff36d as announced, longest prompt 17,056 tokens, settings of e91, two cards beside e92.
 e91b finished 16:52: 68 answers, 0 cut, 0 empty, hashes right, pushed (d054eb58), all valid JSON with two lists, longest 10,060 tokens.
+e92 finished 16:53: 10,830 answers, 0 cut, 0 empty, hashes right, pushed (8a867613), 144.1 card minutes in 21 minutes on seven L40S, median 818 tokens, longest 5,043.
+
+**e91c_tables (third round, 8 prompts, 4 seeds, 32 answers), 1 January 2027, 16:55, Muse medium:** commit f40c0c14, checksum ddedb876fea4e987 (none was announced), longest prompt 16,110 tokens, settings of e91b, one card. No cards are held without work between files; a server needs about 4 minutes to start.
