@@ -562,3 +562,6 @@ Muse finished e135_kinds 09:17: 4,330 answers, 0 cut, 0 empty, hashes right, pus
 NERSC (main session, counted 2 January 2027, 09:23): 392,328 complete answers, 664 M in, 664 M out (Muse 91,127, of which 4,820 in files without a model name and up to 1,260 perhaps double; Qwen3.8-27B 299,802; Qwen3.5 sizes 1,399), 397 card hours on A100. S3DF at 09:20, with e135: 697,075 answers, 2,466.3 M in, 859.5 M out. **All computers together: 1,117,516 complete answers, 3,224 M in, 1,564 M out, 4.79 billion tokens.** Workstation files outside the exchange repo are not included (the main session sees about 32,000 Muse answers on its Mac, overlapping with the 27,560 counted here).
 
 **e136_pairs (last whole chain on the development studies; 16,162 prompts: 15,280 with one seed, 882 with ten, 14800 to 14809; 24,100 answers), Muse, 2 January 2027, 09:43:** commit a696f2e0, content checksum a7018fbeb485d180 (none was announced yet), longest prompt 1,399 tokens, settings as before.
+Main session, 09:47: the seeds 14800 to 14809 of e136_pairs are right (its message had said 14300). Started 09:45 on twelve L40S.
+
+**e137_propose (24 short prompts, ten seeds 15000 to 15009, 240 answers), Muse, 2 January 2027, behind e136_pairs:** commit 60fa547e, content checksum fb17b495b4b2a865 as announced, longest prompt 153 tokens, settings as before.
