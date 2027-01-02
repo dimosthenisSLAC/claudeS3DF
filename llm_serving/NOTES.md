@@ -422,3 +422,5 @@ e93 finished with Muse 17:24: 9,490 answers, 0 cut, 0 empty, hashes right, pushe
 
 **e95_lists (434 prompts, 3 seeds from 9100, 1,302 answers per model), 1 January 2027, 17:32, first priority, Muse medium and Qwen3.8-27B medium:** commit 8fb22a91, checksum 587acc602687bb36 as announced, longest prompt 953 tokens, settings of e88. Muse on up to four L40S, Qwen on up to three pairs; `e95_lists` unlocked in `ask.py`. Muse's e94 finishes beside it. Next: one more file of about 9,600 answers per model.
 e94 finished with Muse 17:34: 5,720 answers, 0 cut, 0 empty, hashes right, pushed (2b58f071), 102.5 card minutes in 34 minutes on three L40S, median 1,100 tokens, longest 4,837.
+
+**e96_ground (949 prompts, seeds from 8940, 9,490 answers), 1 January 2027, 17:38:** commit b51d042a, checksum 2f2b7c9a1cf810a0 as announced. Muse medium, settings of e93, up to six L40S beside e95. Qwen3.8-27B medium also at NERSC (first complete set counts); ours queued behind the e95 jobs (`DEP=`), file list `e95_lists e96_ground`, so that e95 keeps first priority. `e96_ground` unlocked in `ask.py`.
