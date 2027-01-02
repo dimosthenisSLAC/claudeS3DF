@@ -84,7 +84,7 @@ if __name__ == '__main__':
         n = 0
         for i in claimed(d) - set(A):
             try:                                                 # several loops release at the same time: one that is gone already is no error
-                if open(f'{d}/claims/{i}').read() not in alive | {'skip', 'hold'}:
+                if open(f'{d}/claims/{i}').read() not in alive | {'skip', 'hold', 'later'}:
                     os.remove(f'{d}/claims/{i}')
                     n += 1
             except FileNotFoundError:
