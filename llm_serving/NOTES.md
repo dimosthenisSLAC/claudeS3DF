@@ -484,3 +484,5 @@ Qwen finished e115 01:04: 1,500 answers, 0 cut, 0 empty, hashes right, pushed (a
 NERSC finished Qwen's e117_bar_1 at 01:36 (11,820 answers, main session): taken out of the list here, nothing of it was asked. Left: Qwen e117_bar_2 (also waiting at NERSC), Muse e117_bar, e118.
 01:42: Qwen's e117_bar_2 stopped here at 2,710 of 11,820 answers, not pushed (NERSC has been running it since 01:39); e118_outside_bar left out for both models, nothing asked (the question changes once more, the check comes again). Muse's e117_bar goes on. Next: e119_bar for Muse, e119_bar_2 for Qwen (unlocked in `ask.py`; NERSC starts with e119_bar_1).
 Muse finished e117_bar 01:52: 23,640 answers, 0 cut, 0 empty, hashes right, pushed (5ebfad11), 424.6 card minutes in 42 minutes, median 1,072 tokens, longest 4,041. Both lists empty.
+
+**e119_look (two wordings side by side; 1,266 prompts, five seeds, 6,330 answers), both models, 2 January 2027:** commit ad6c056d, content checksum b87d61ace2e9ec03 (as announced), settings as before. The better wording then goes into the full round. Nothing of Qwen's e117_bar_2 is needed from here any more.
