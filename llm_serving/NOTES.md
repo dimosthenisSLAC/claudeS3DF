@@ -470,3 +470,5 @@ Qwen finished e110 22:42 (177 answers, 0 cut, 0 empty, b4292c57).
 Muse finished e112 (177 answers, 63591568) and e113 (525 answers, 9d673e00) at 22:51: 0 cut, 0 empty, hashes right, 24.4 card minutes together.
 
 **e114_bar (check with the judges: 2,259 prompts, 10 seeds from 10640, 22,590 answers) for Muse, then e115_outside_bar (300 prompts, 5 seeds from 10840, 1,500 answers) for both models, 1 January 2027, 23:06:** commit da7b129e, checksums 08646a7be80cf319 and 00343268b4b5a2dc (none were announced), longest prompts 1,058 and 985 tokens, settings of e109. Qwen's e114 runs at NERSC (halves e114_bar_1 and _2, not for us); here it goes on with e112, e113, then e115. `e115_outside_bar` unlocked in `ask.py`. Up to twelve L40S for Muse.
+
+**e116_bar_added (13 prompts, ten seeds, 130 answers), both models, 1 January 2027, 23:12:** right after e114 for Muse, after e113 and before e115 for Qwen; commit and checksum in the exchange log; settings as before. Unlocked in `ask.py`.
