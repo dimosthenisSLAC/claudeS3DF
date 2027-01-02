@@ -402,3 +402,5 @@ e90 finished 16:25: 17,370 answers, 0 cut, 0 empty, hashes right, pushed (ca93eb
 
 **e92_fourth (1,083 prompts, 10 seeds from 8810, 10,830 answers), 1 January 2027, 16:31, Muse medium, first priority:** commit 15693c90, checksum 0a0418d5b14e673c as announced, longest prompt 1,026 tokens, settings of e90. Up to seven L40S (one `ssrl:isaac`, six `lcls:xpplx4919`), one `until_done.sh` loop per card, so that a preempted job is replaced at once; logs `loop-e92-<n>.log`. e91 finishes beside it. Next: a file of about 9,000 answers each for Muse and Qwen3.8-27B; Qwen stays ready.
 e91 finished 16:36: 96 answers, 0 cut, 0 empty, hashes right, pushed (425fba49), median 9,020 tokens. Form: 737 seeds 8101 and 8102 are not valid JSON, 738 seed 8101 lacks the second list, some second lists are empty; told to the main session.
+
+**e91b_tables (second round, 17 prompts, 4 seeds, 68 answers), 1 January 2027, 16:40, Muse medium:** commit d069af0b, checksum 78c0f5f15c6ff36d as announced, longest prompt 17,056 tokens, settings of e91, two cards beside e92.
