@@ -554,3 +554,4 @@ Seeds of e132_pairs confirmed (14100 to 14109, main session).
 Muse finished e132_pairs 08:55: 24,140 answers, 0 cut, 0 empty, hashes right, pushed (5892898f).
 
 **e135_kinds (words by the sixth form, every side beside its other side, ten orders: 4,330 prompts, one seed each, 13900 to 13909), Muse, 2 January 2027, after e134_kinds:** commit 342d26ca, content checksum 18fe48641df21659 (none was announced), longest prompt 2,818 tokens, settings as before.
+Muse finished e133_kinds 09:01: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (36dd43a5), 95.3 card minutes (about 60 for files that ask the same prompt ten times), median 699 tokens, longest 2,782.
