@@ -20,8 +20,10 @@ def state(name, key):
             free += 1
         else:
             try:
-                if open(f"{d}/claims/{r['id']}").read() == 'hold':
+                c = open(f"{d}/claims/{r['id']}").read()
+                if c == 'hold':
                     held.append(r['id'])
+                todo -= c == 'skip'                              # left out on purpose (farm.py skip): the file is complete without it
             except FileNotFoundError:
                 free += 1
     return free, held, todo
