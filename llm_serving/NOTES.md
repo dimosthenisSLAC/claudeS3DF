@@ -533,3 +533,5 @@ Muse's e125_pairs 06:39: partial file pushed (6f88db86), 13,912 answers, the fir
 
 **e127_kinds (433 prompts, seeds 13100 to 13109, 4,330 answers), Muse, 2 January 2027, 06:52:** first step after two rounds of double reading; commit b74917d7, content checksum 08bc99c5b883e54d, longest prompt 3,137 tokens, settings as before. Goes ahead of the rest of e126_pairs (5,380 of 24,140 answered).
 Muse finished e127_kinds 06:59: 4,330 answers, 0 cut, 0 empty, hashes right, pushed (65339d21), 61.9 card minutes, median 670 tokens, longest 3,368. Back on e126_pairs.
+
+**e128_kinds (433 prompts, seeds 13200 to 13209, 4,330 answers), Muse, 2 January 2027, 07:15:** first step, one round, additions only; commit 1fc1aca4, content checksum ef68502cfa13fec0 (none was announced), longest prompt 2,688 tokens, settings as before. Ahead of the rest of e126_pairs (about 15,900 of 24,140 answered, about 12 minutes left; the limit named for finishing it first was ten). Next: e129_kinds, same size.
