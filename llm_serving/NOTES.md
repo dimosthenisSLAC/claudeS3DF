@@ -500,3 +500,4 @@ Muse finished e121_kinds 02:57: 4,340 answers, 0 cut, 0 empty, hashes right, pus
 
 **e122_kinds (434 prompts, seeds 11480 to 11489) and e122_kinds_controls (888 prompts, seeds 11500 to 11509), ten answers each, both models, in this order, 2 January 2027, 03:04:** replace e121; commit 9818f759, content checksums aba2dc30a4897d9f and c278ed869f1f0e63, longest prompts 2,050 and 1,229 tokens, settings as before. Qwen's e121_kinds stopped at 1,960 of 4,340 answers and pushed as a partial file (144f6094), its e121_kinds_controls not started; Muse ends its e121_kinds_controls first.
 Muse finished e121_kinds_controls 03:04: 8,880 answers, 0 cut, 0 empty, hashes right, pushed (42313b29), 82.2 card minutes, median 564 tokens, longest 3,068.
+Muse finished e122_kinds 03:11: 4,340 answers, 0 cut, 0 empty, hashes right, pushed (1406b869), 58.8 card minutes, median 714 tokens, longest 3,643.
