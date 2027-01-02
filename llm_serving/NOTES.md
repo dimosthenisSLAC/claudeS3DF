@@ -398,3 +398,4 @@ Qwen's partial e89 set pushed 15:13: 1,620 answers, file name and settings say "
 **e91_tables (24 prompts, 4 seeds from 8100, 96 answers), 1 January 2027, 16:05, Muse medium:** commit 0fcec764, checksum cc2827603ebee3a8 as announced, longest prompt 12,808 tokens, settings of e85 (`MAXTOK=64000 CTX=147456`), one card beside e90. e90 at 16:05: 11,068 of 17,370; one of its four jobs (51888926) was preempted, a replacement is queued. Qwen on e88: 374 of 1,872.
 
 **Qwen on e88 stopped, 1 January 2027, 16:21:** the complete set came from NERSC (main session). Our 487 answers stay in the runs folder, not pushed. Our own two cards go to e91_tables; e90 (15,733 of 17,370) is nearly done on its four.
+e90 finished 16:25: 17,370 answers, 0 cut, 0 empty, hashes right, pushed (ca93ebfb), 240.2 card minutes in 70 minutes, median 898 tokens, longest 4,083.
