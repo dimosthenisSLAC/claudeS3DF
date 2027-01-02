@@ -59,6 +59,7 @@ async def main(name, key, n):
             yield from [r for r in g if farm.claim(d, r['id'], job)]
     queue, start, failed, times = my_share(), time.time(), {}, []
     stamp = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    EARLIER.update(earlier(dst))
     out = open(dst, 'a')
     rule = 'the seed of each line' if 'seed' in R[0] else '1000 + the seed in the id' if seed(R[0]['id']) is not None else 'none given, none sent'
     settings(M, dst, stamp, n, 0, 0, rule)
@@ -104,11 +105,24 @@ async def main(name, key, n):
                           mean_out=round(sum(a['tokens_out'] for a in mine) / max(1, len(mine))), answered_by_all=len(A), of=len(R), failed={i: e for i, e in failed.items() if i not in A})), flush=True)
 
 
+EARLIER = {}
+
+
+def earlier(dst):
+    """this server has asked the same file before (interrupted for another file): keep the time of those runs"""
+    try:
+        s = json.load(open(dst.replace('.jsonl', '.settings.json')))
+        t = s.get('seconds_of_this_run') or max(0, os.path.getmtime(dst) - time.mktime(time.strptime(s['start'][:19], '%Y-%m-%dT%H:%M:%S')))      # 0: that run was stopped before its end
+        return dict(first_start=s.get('first_start', s['start']), earlier_seconds=round(s.get('earlier_seconds', 0) + t, 1))
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def settings(M, dst, stamp, n, asked, wall, rule):
     json.dump(dict(model=M['repo'], revision=M['revision'], weights=os.environ.get('WEIGHTS', ''), server=os.environ.get('SERVER', ''), server_flags=os.environ.get('FLAGS', ''),
                    sampling=dict(sampling(M), seed=rule), thinking=dict(M['think'], **({'message_at_budget': M['budget_message']} if 'budget_message' in M else {})),
                    gpu=os.environ.get('GPU', ''), gpus=1, **({'cards_per_server': int(os.environ['NGPU'])} if int(os.environ.get('NGPU') or 1) > 1 else {}), parallel=n, start=stamp, end=time.strftime('%Y-%m-%dT%H:%M:%S%z'),
-                   asked_in_this_run=asked, seconds_of_this_run=round(wall, 1)), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
+                   asked_in_this_run=asked, seconds_of_this_run=round(wall, 1), **EARLIER), open(dst.replace('.jsonl', '.settings.json'), 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

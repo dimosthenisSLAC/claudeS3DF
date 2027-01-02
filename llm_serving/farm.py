@@ -122,14 +122,14 @@ if __name__ == '__main__':
         for s, f in zip(S, F):                                   # from the first question to the last answer of each card; starting the server (about 2 minutes) not counted
             a = [l for l in open(f) if l.endswith('\n') and json.loads(l).get('finish') in FINISHED]
             t0 = datetime.datetime.strptime(s['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp()
-            cards.append(dict(start=s['start'], minutes=round((os.path.getmtime(f) - t0) / 60, 1), answers=len(a)))
+            cards.append(dict(start=s.get('first_start', s['start']), minutes=round((os.path.getmtime(f) - t0 + s.get('earlier_seconds', 0)) / 60, 1), answers=len(a)))
         t0 = min(datetime.datetime.strptime(c['start'], '%Y-%m-%dT%H:%M:%S%z').timestamp() for c in cards)
         for s, f in zip(S, F):                                   # a job that still runs has not written its end yet
             s['end'] = max(s['end'], time.strftime('%Y-%m-%dT%H:%M:%S%z', time.localtime(os.path.getmtime(f))))
-        vary = ('start', 'end', 'asked_in_this_run', 'seconds_of_this_run', 'gpu', 'parallel')      # parallel: questions sent at once, no property of the answer; listed in the settings if it was not the same everywhere
+        vary = ('first_start', 'earlier_seconds', 'start', 'end', 'asked_in_this_run', 'seconds_of_this_run', 'gpu', 'parallel')      # parallel: questions sent at once, no property of the answer; listed in the settings if it was not the same everywhere
         same = [{k: v for k, v in s.items() if k not in vary} for s in S]
         assert all(s == same[0] for s in same), 'the jobs did not all use the same settings'
-        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s['start'] for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part' if 'cards_per_server' not in same[0] else 'several cards per server (cards_per_server); gpus counts the servers that took part; card_minutes counts every card',
+        out = dict(same[0], gpus=len(S), gpu=sorted({s['gpu'] for s in S}), start=min(s.get('first_start', s['start']) for s in S), end=max(s['end'] for s in S), note='one card per server; gpus counts the servers that took part' if 'cards_per_server' not in same[0] else 'several cards per server (cards_per_server); gpus counts the servers that took part; card_minutes counts every card',
                    cards=cards, card_minutes=round(sum(c['minutes'] for c in cards) * same[0].get('cards_per_server', 1), 1), first_question_to_last_answer_minutes=round((max(os.path.getmtime(f) for f in F) - t0) / 60, 1))
         out['parallel'] = S[0]['parallel'] if len({s['parallel'] for s in S}) == 1 else [s['parallel'] for s in S]      # in the order of 'cards'
         left = [i for i in ids if i not in A and os.path.exists(f'{d}/claims/{i}') and open(f'{d}/claims/{i}').read() == 'skip']
