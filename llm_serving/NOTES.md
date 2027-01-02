@@ -437,3 +437,4 @@ e96 finished with Muse 18:29, pushed 18:31 (e87233c1): 9,490 answers, 0 cut, 0 e
 e99 finished with Muse 18:39: 1,374 answers, 0 cut, 0 empty, hashes right, pushed (2ac5fc46), 27.4 card minutes, median 1,238 tokens.
 
 **e101_blocks (14,775 prompts, 3 seeds from 9500, 44,325 answers per model), for the night, last in line for both models:** commit a3b259fb, checksum 92fcde4d659be1df as announced, settings of e100. Idle cards only, gives way to every other file. Muse starts when all of e100 is in work, Qwen3.8 when all of e100, e99 and e97 is in work (waiting loops on iana, one short check a minute). To give way: put a `skip`/`hold` marker on the unasked ids, the jobs then end by themselves. `e101_blocks` unlocked in `ask.py`.
+e97 finished with Muse 18:43: 1,938 answers, 0 cut, 0 empty, hashes right, pushed (4bbbd5e9), 54.1 card minutes, median 1,147 tokens, longest 6,610. Muse on e100 with six cards since 18:39 to 18:41.
