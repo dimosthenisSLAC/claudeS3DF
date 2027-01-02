@@ -394,3 +394,5 @@ Muse finished e89 at 15:02: 10,450 answers, 0 cut, 0 empty, hashes right, pushed
 Qwen's partial e89 set pushed 15:13: 1,620 answers, file name and settings say "partial".
 
 **e90_third (1,737 prompts, three versions of the question, 10 seeds from 8800, 17,370 answers), 1 January 2027, Muse medium:** commit f93b6698, checksum 1bd5ba1abd1a9e86 as announced, longest prompt 1,039 tokens, settings of e89. Four L40S under `lcls:xpplx4919`, jobs 51888926 to 51888929, running since 15:14 beside Qwen on e88 (51885617, 51888308). If cards get short, e90 goes first.
+
+**e91_tables (24 prompts, 4 seeds from 8100, 96 answers), 1 January 2027, 16:05, Muse medium:** commit 0fcec764, checksum cc2827603ebee3a8 as announced, longest prompt 12,808 tokens, settings of e85 (`MAXTOK=64000 CTX=147456`), one card beside e90. e90 at 16:05: 11,068 of 17,370; one of its four jobs (51888926) was preempted, a replacement is queued. Qwen on e88: 374 of 1,872.
