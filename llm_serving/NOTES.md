@@ -486,3 +486,4 @@ NERSC finished Qwen's e117_bar_1 at 01:36 (11,820 answers, main session): taken 
 Muse finished e117_bar 01:52: 23,640 answers, 0 cut, 0 empty, hashes right, pushed (5ebfad11), 424.6 card minutes in 42 minutes, median 1,072 tokens, longest 4,041. Both lists empty.
 
 **e119_look (two wordings side by side; 1,266 prompts, five seeds, 6,330 answers), both models, 2 January 2027:** commit ad6c056d, content checksum b87d61ace2e9ec03 (as announced), settings as before. The better wording then goes into the full round. Nothing of Qwen's e117_bar_2 is needed from here any more.
+Muse finished e119_look 02:13: 6,330 answers, 0 cut, 0 empty, hashes right, pushed (8eb33634), 111.0 card minutes, median 937 tokens, longest 3,990.
